@@ -1302,9 +1302,9 @@ function eficiencia(bars) {
   return { ef: rec ? Math.abs(c[c.length - 1] - c[0]) / rec : 0, dir: Math.sign(c[c.length - 1] - c[0]) };
 }
 const ACC_FILTROS = [["todas", "Todas"], ["comprar", "Comprar hoy"], ["vender", "Vender hoy"], ["comprado", "Comprados"], ["por", "A punto de comprar"], ["fuerte", "Tendencia fuerte ▲"], ["rango", "En rango ↔"], ["mias", "Mis acciones"], ["senal", "Con señal verde"]];
-const ACC_TARJ = [["operar", "Operar (Strong, ATR 2% o más)", ""], ["cerca3", "Cerca de comprar (3% o menos)", ""], ["mias", "Mis acciones", ""]], ACC_OTROS = [["todas", "Todas"], ["senal", "● Con señal verde", "c-verde"]];
+const ACC_TARJ = [["operar", "Operar (Strong, ATR 2% o más)", ""], ["cerca3", "Cerca de comprar (3% o menos)", ""], ["mias", "Mis acciones", ""]], ACC_OTROS = [["todas", "Todas"]];
 let accDatos = null, accRes = [], accFiltro = guardado("acc_filtro", "todas"), accAbierta = null, accBusca = "";
-if (!["todas", "senal", "operar", "cerca3", "mias"].includes(accFiltro)) accFiltro = "todas";
+if (!["todas", "operar", "cerca3", "mias"].includes(accFiltro)) accFiltro = "todas";
 let accModo = ["o", "spy", "ninguno"].includes(guardado("acc_modo", "ninguno")) ? guardado("acc_modo", "ninguno") : "ninguno";
 const AVISO_RED = "No pude bajar los precios. Revisá la conexión.";
 const NOMBRE_ACC = { o: 'SPY o propio', spy: 'solo SPY', ninguno: 'sin filtro' };
@@ -1453,7 +1453,7 @@ function haciaCruce(bars) {
 const accPillTxt = r => r.comprarYa ? "COMPRAR" : r.venderYa ? "VENDER" : r.parcialYa ? "VENDER ½" : r.mitad ? "COMPRADO ½" : r.comprado ? "COMPRADO" : r.cerca ? "CERCA" : "AFUERA";
 const accPillCls = r => "pill s" + (r.comprado ? " LONG" : (r.venderYa || r.parcialYa) ? " AVISO" : r.cerca ? " cer" : "");
 function accCumple(r, f) {
-  return f === "todas" || (f === "mias" && !!accMias[r.s]) || (f === "operar" && opc7(r)) || (f === "mirar" && !!r.sen && !opc7(r)) || (f === "cerca3" && !r.sen && (z => !!z && !z.bajo && z.falta <= CERCA)(cercania(r))) || (f === "senal" && !!r.sen) || (f === "comprar" && r.comprarYa) || (f === "vender" && (r.venderYa || r.parcialYa)) || (f === "comprado" && r.comprado) || (f === "cerca" && r.cerca) || (f === "por" && r.por) || (f === "fuerte" && r.dir > 0 && r.ef >= EF_FUERTE) || (f === "naciente" && r.dir > 0 && r.ef >= EF_FUERTE && !r.comprado && !r.venderYa) || (f === "rango" && r.rango) || (f === "afuera" && !r.comprado && !r.venderYa);
+  return f === "todas" || (f === "mias" && !!accMias[r.s]) || (f === "operar" && opc7(r)) || (f === "mirar" && !!r.sen && !opc7(r)) || (f === "cerca3" && !r.sen && !volBaja(r) && (z => !!z && !z.bajo && z.falta <= CERCA)(cercania(r))) || (f === "senal" && !!r.sen) || (f === "comprar" && r.comprarYa) || (f === "vender" && (r.venderYa || r.parcialYa)) || (f === "comprado" && r.comprado) || (f === "cerca" && r.cerca) || (f === "por" && r.por) || (f === "fuerte" && r.dir > 0 && r.ef >= EF_FUERTE) || (f === "naciente" && r.dir > 0 && r.ef >= EF_FUERTE && !r.comprado && !r.venderYa) || (f === "rango" && r.rango) || (f === "afuera" && !r.comprado && !r.venderYa);
 }
 // Ranking de operaciones de tu estrategia (historial "hist" de todas las acciones)
 let rank = { anio: guardado("rank_anio", "todos"), tipo: guardado("rank_tipo", "gan") };
@@ -1525,6 +1525,7 @@ function celdaSenal(r) {
   return `<td class="iz"><span class="vsen${st ? " fuerte" : ""}">${st ? "Verde Strong" : "Verde"}</span><br><span class="sub">${fCorta(f)} · zona ${fmt(zmax)}–${fmt(zmin)}</span>${sal ? `<br><span class="sub">cerrar todo el ${fCorta(sal[0])} · quedan ${sal[1]} ruedas</span>` : ""}</td>`;
 }
 // Tu regla (opción 7 de la prueba de 5 años): se opera solo el círculo verde Strong con ATR % de 2% o más.
+const volBaja = r => r.atrp != null && r.atrp < 0.02;
 const opc7 = r => !!(r.sen && r.sen[1] && r.atrp != null && r.atrp >= 0.02);
 // Qué tan cerca está de dar círculo verde: precio de cierre que necesita (techo de 20 ruedas y suba con Z > 1,5), y si está bajo la media 200.
 const CERCA = 0.03;
@@ -1545,6 +1546,7 @@ function queHacer(r) {
     const z = cercania(r), pc = x => "+" + (100 * x).toLocaleString("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
     if (!z) return ["", "Sin señal", ""];
     if (z.bajo) return ["bajo", "Bajo la media 200", ""];
+    if (volBaja(r)) return ["lejos", "Volatilidad baja", "no entra en tu regla (ATR menor a 2%)"];
     return z.falta <= CERCA ? ["cerca", "Cerca " + pc(z.falta), "tiene que cerrar arriba de " + fmt(z.verde)] : ["lejos", "Lejos " + pc(z.falta), ""];
   }
   const f = fCorta(r.sen[0]), sal = salidaTiempo(r.sen), hoy = (r.sen[7] || 0) === 0;
@@ -1609,7 +1611,7 @@ function pintarFilasAcc() {
   const q = accBusca.trim().toUpperCase();
   let filas = accRes.filter(r => accCumple(r, accFiltro) && (!q || r.s.includes(q)));
   const k = accOrd.k, dir = accOrd.asc ? 1 : -1;
-  const clave = { s: r => r.s, est: r => r.est * 10 + Math.min(r.gap, 9.99), perm: r => (r.permisoOk ? 0 : 1) * 10 + r.est, gap: r => (r.mediasOk ? 1 : -1) * r.gap, tend: r => r.dir * r.ef, precio: r => r.precio, atr: r => r.atrp ?? -1, senal: r => { if (r.sen) return (opc7(r) ? 3 : r.sen[1] ? 2 : 1) * 1e6 + Date.parse(r.sen[0]) / 1e6; const z = cercania(r); return !z || z.bajo ? 0 : (z.falta <= CERCA ? 5e5 : 4e5) - 1e3 * z.falta; }, techo: r => r.techo ? r.techo / r.precio - 1 : 9, actual: r => r.t.abierta ? r.t.actual : -9, e: r => r.e, m: r => r.m, n: r => r.n }[k] || (r => r.est);
+  const clave = { s: r => r.s, est: r => r.est * 10 + Math.min(r.gap, 9.99), perm: r => (r.permisoOk ? 0 : 1) * 10 + r.est, gap: r => (r.mediasOk ? 1 : -1) * r.gap, tend: r => r.dir * r.ef, precio: r => r.precio, atr: r => r.atrp ?? -1, senal: r => { if (r.sen) return (opc7(r) ? 3 : r.sen[1] ? 2 : 1) * 1e6 + Date.parse(r.sen[0]) / 1e6; const z = cercania(r); return !z || z.bajo || volBaja(r) ? 0 : (z.falta <= CERCA ? 5e5 : 4e5) - 1e3 * z.falta; }, techo: r => r.techo ? r.techo / r.precio - 1 : 9, actual: r => r.t.abierta ? r.t.actual : -9, e: r => r.e, m: r => r.m, n: r => r.n }[k] || (r => r.est);
   filas.sort((a, b) => { const x = clave(a), y = clave(b); return (x < y ? -1 : x > y ? 1 : 0) * dir || (a.s < b.s ? -1 : 1); });
   document.querySelectorAll("#accTabla th[data-k]").forEach(th => { th.classList.toggle("ord", th.dataset.k === k); th.classList.toggle("asc", th.dataset.k === k && accOrd.asc); });
   const pc = x => `<td class="num ${x >= 0 ? "pos" : "neg"}">${pctT(x)}</td>`;
