@@ -1,0 +1,35 @@
+ETFs: QUÉ REGLA DE ENTRADA SIRVE. Señales desde 2020-01-01 hasta 2026-11-30 (6.9 años).
+Entrada: apertura siguiente. Stop: mínimo de 20 ruedas. Vende la mitad en +2R (stop a la entrada), cierra todo en la rueda 20. Costo 0,15% por lado. Operaciones todavía abiertas: excluidas.
+Columnas: ops = operaciones; fechas = días distintos con señal (muchos ETFs dan señal el mismo día, esas operaciones no son independientes); R medio ± = ganancia media en múltiplos del riesgo, con margen de error 95% aprox.; R 2020-22 / 2023-26 = lo mismo por período (entre paréntesis, ops); $ por op. = R medio x $40.000.
+LÍMITES: (1) las reglas se eligieron mirando estos mismos datos (sesgo de selección); (2) solo ETFs que existen hoy (sesgo de supervivencia); (3) operaciones superpuestas y correlacionadas; (4) diferencias de menos de 15 puntos de ganadoras o R medio dentro del margen de error pueden ser casualidad; (5) no incluye impuestos ni el tipo de cambio de los CEDEARs.
+
+== TUS 14 ETFs (14 ETFs) ==
+Regla                                               |   ops | fechas |  /año |  gan. |   prom. |    R medio ± |     R 2020-22 |     R 2023-26 | $ por op. (1R=$40.000)
+0. TU REGLA HOY: Strong + ATR >= 2%                 |    19 |     19 |   2.7 |   32% |  -2.28% | -0.20 ±0.30 |     -0.21 (8) |    -0.20 (11) | $   -8,162
+1. Strong, cualquier ATR                            |    56 |     46 |   8.1 |   46% |  -0.47% | -0.03 ±0.19 |    +0.05 (15) |    -0.06 (41) | $   -1,335
+2. Strong + ATR >= 1,5%                             |    34 |     32 |   4.9 |   41% |  -1.02% | -0.09 ±0.20 |    -0.08 (11) |    -0.09 (23) | $   -3,528
+2b. Strong + ATR >= 1%                              |    51 |     42 |   7.4 |   43% |  -0.73% | -0.08 ±0.19 |    -0.09 (13) |    -0.08 (38) | $   -3,391
+3. Verde + volumen > 1,5x + ATR >= 1%               |   126 |    104 |  18.2 |   54% |  +1.35% | +0.10 ±0.13 |    +0.03 (35) |    +0.13 (91) | $   +4,149
+4. Verde + Z > 2,5 (sin pedir volumen) + ATR >= 1%  |    64 |     53 |   9.3 |   45% |  -0.24% | -0.05 ±0.17 |    -0.19 (18) |    -0.00 (46) | $   -2,181
+5. Verde común + ATR >= 1%                          |   308 |    223 |  44.6 |   56% |  +1.21% | +0.11 ±0.08 |   +0.07 (101) |   +0.13 (207) | $   +4,250
+6. Verde común, cualquier ATR                       |   347 |    237 |  50.2 |   56% |  +1.07% | +0.08 ±0.08 |   +0.02 (117) |   +0.12 (230) | $   +3,395
+L. Línea de base: cualquier día sobre la SMA 200    | 14980 |   1720 | 2166.9 |   48% |  +0.28% | -0.04 ±0.02 |  -0.04 (5226) |  -0.04 (9754) | $   -1,707
+
+Señales por ETF, regla «0. TU REGLA HOY: Strong + ATR >= 2%»: SLV 6, EWZ 3, FXI 3, ARKK 2, SOXX 2, XLF 2, IBIT 1
+Señales por ETF, regla «2b. Strong + ATR >= 1%»: FXI 9, SLV 7, EEM 5, GLD 5, IWM 5, DIA 4, EWZ 4, XLF 4, SOXX 3, ARKK 2, IBIT 1, SPY 1, XLE 1
+
+== GRUPO AMPLIADO (64 ETFs) ==
+Regla                                               |   ops | fechas |  /año |  gan. |   prom. |    R medio ± |     R 2020-22 |     R 2023-26 | $ por op. (1R=$40.000)
+0. TU REGLA HOY: Strong + ATR >= 2%                 |   107 |     79 |  15.5 |   36% |  -1.34% | -0.11 ±0.11 |    -0.03 (45) |    -0.18 (62) | $   -4,553
+1. Strong, cualquier ATR                            |   204 |    113 |  29.5 |   46% |  -0.69% | -0.05 ±0.09 |    -0.02 (68) |   -0.07 (136) | $   -2,169
+2. Strong + ATR >= 1,5%                             |   149 |     97 |  21.6 |   41% |  -0.99% | -0.07 ±0.10 |    -0.02 (56) |    -0.10 (93) | $   -2,966
+2b. Strong + ATR >= 1%                              |   192 |    110 |  27.8 |   45% |  -0.73% | -0.05 ±0.09 |    -0.02 (62) |   -0.07 (130) | $   -2,168
+3. Verde + volumen > 1,5x + ATR >= 1%               |   513 |    300 |  74.2 |   49% |  +0.31% | +0.02 ±0.06 |   +0.04 (192) |   +0.01 (321) | $     +896
+4. Verde + Z > 2,5 (sin pedir volumen) + ATR >= 1%  |   268 |    141 |  38.8 |   48% |  -0.15% | -0.00 ±0.08 |    -0.00 (86) |   -0.00 (182) | $     -133
+5. Verde común + ATR >= 1%                          |  1364 |    542 | 197.3 |   55% |  +0.89% | +0.07 ±0.04 |   +0.06 (502) |   +0.08 (862) | $   +2,959
+6. Verde común, cualquier ATR                       |  1525 |    571 | 220.6 |   55% |  +0.77% | +0.06 ±0.04 |   +0.03 (566) |   +0.07 (959) | $   +2,232
+L. Línea de base: cualquier día sobre la SMA 200    | 68675 |   1734 | 9934.1 |   47% |  +0.24% | -0.07 ±0.01 | -0.06 (26460) | -0.08 (42215) | $   -2,950
+
+Señales por ETF, regla «0. TU REGLA HOY: Strong + ATR >= 2%»: URA 12, OIH 7, TAN 7, GDX 6, KWEB 6, SLV 6, XHB 6, KRE 5, USO 5, COPX 4, UNG 4, XME 4, EWZ 3, FXI 3, GDXJ 3, ARKK 2, EWY 2, ITA 2, SMH 2, SOXX 2, XBI 2, XLF 2, DBC 1, EWG 1, EWW 1, IBIT 1, ICLN 1, IGV 1, IJR 1, MDY 1, RSP 1, TLT 1, XLI 1, XLV 1
+Señales por ETF, regla «2b. Strong + ATR >= 1%»: URA 12, FXI 9, TAN 8, KWEB 7, MDY 7, OIH 7, SLV 7, XHB 7, GDX 6, KRE 6, EEM 5, GLD 5, ITA 5, IWM 5, USO 5, XME 5, COPX 4, DIA 4, EWZ 4, ICLN 4, UNG 4, XLF 4, EWH 3, EWJ 3, EWW 3, GDXJ 3, IBB 3, IJR 3, RSP 3, SMH 3, SOXX 3, XLC 3, XLI 3, XLP 3, ARKK 2, EWG 2, EWY 2, IGV 2, TLT 2, XBI 2, XLU 2, XLV 2, DBC 1, IBIT 1, SPY 1, VOO 1, VTI 1, XLB 1, XLE 1, XLK 1, XLRE 1, XLY 1
+
