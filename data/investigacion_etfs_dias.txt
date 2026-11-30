@@ -1,0 +1,79 @@
+ETFs, PARTE 2: ¿CAMBIAN LOS «20 DÍAS»? Señales desde 2020-01-01 hasta 2026-11-30.
+Filas: días del techo (el verde rompe el máximo de N ruedas) y del stop (mínimo de esas N ruedas). Columnas: días máximos de la operación (se cierra todo en esa rueda). Hoy tu sistema usa 20 y 20.
+R medio = ganancia promedio por operación medida en veces el riesgo (1R = $40.000 con capital $4.000.000 y 1%). Entre paréntesis: cantidad de operaciones.
+LÍMITES: (1) se prueban 16 combinaciones sobre los mismos datos, y siempre alguna sale mejor por casualidad (sesgo de selección); (2) solo ETFs que existen hoy; (3) operaciones superpuestas y correlacionadas (muchos ETFs dan señal el mismo día); (4) diferencias menores a 0,05 R o a 15 puntos de ganadoras pueden ser casualidad; (5) sin impuestos ni tipo de cambio.
+
+=================== TUS 14 ETFs (14 ETFs) ===================
+
+R MEDIO (operaciones) — círculo verde común + ATR >= 1%
+techo/stop (días) |         máx. 10 días |         máx. 20 días |         máx. 40 días |         máx. 60 días
+10                |          +0.06 (376) |          +0.09 (376) |          +0.11 (376) |          +0.15 (376)
+20                |          +0.06 (310) |          +0.11 (308) |          +0.10 (307) |          +0.18 (307)
+40                |          +0.03 (252) |          +0.07 (251) |          +0.05 (251) |          +0.13 (251)
+55                |          +0.02 (227) |          +0.06 (226) |          +0.04 (224) |          +0.10 (224)
+
+GANADORAS
+techo/stop (días) |         máx. 10 días |         máx. 20 días |         máx. 40 días |         máx. 60 días
+10                |                  54% |                  53% |                  49% |                  48%
+20                |                  55% |                  56% |                  52% |                  54%
+40                |                  52% |                  55% |                  50% |                  54%
+55                |                  50% |                  54% |                  49% |                  54%
+
+R MEDIO 2020-22 / 2023-26 (¿es estable?)
+techo/stop (días) |         máx. 10 días |         máx. 20 días |         máx. 40 días |         máx. 60 días
+10                |        +0.00 / +0.08 |        +0.02 / +0.13 |        -0.07 / +0.19 |        -0.07 / +0.24
+20                |        +0.05 / +0.07 |        +0.07 / +0.13 |        -0.06 / +0.18 |        -0.02 / +0.27
+40                |        +0.03 / +0.04 |        +0.02 / +0.09 |        -0.12 / +0.13 |        -0.09 / +0.23
+55                |        +0.02 / +0.02 |        +0.02 / +0.07 |        -0.09 / +0.10 |        -0.06 / +0.18
+
+LÍNEA DE BASE: R medio de comprar cualquier día sobre la SMA 200 (1 de cada 3 días), mismo stop y mismos días
+techo/stop (días) |         máx. 10 días |         máx. 20 días |         máx. 40 días |         máx. 60 días
+10                |                -0.16 |                -0.11 |                -0.05 |                +0.01
+20                |                -0.07 |                -0.03 |                +0.03 |                +0.12
+40                |                -0.04 |                -0.00 |                +0.04 |                +0.11
+55                |                -0.03 |                +0.01 |                +0.06 |                +0.12
+
+VENTAJA SOBRE LA LÍNEA DE BASE (R medio de la regla menos R medio de la base)
+techo/stop (días) |         máx. 10 días |         máx. 20 días |         máx. 40 días |         máx. 60 días
+10                |                +0.22 |                +0.20 |                +0.16 |                +0.14
+20                |                +0.13 |                +0.14 |                +0.07 |                +0.06
+40                |                +0.07 |                +0.07 |                +0.01 |                +0.02
+55                |                +0.05 |                +0.05 |                -0.02 |                -0.01
+
+=================== GRUPO AMPLIADO (64 ETFs) ===================
+
+R MEDIO (operaciones) — círculo verde común + ATR >= 1%
+techo/stop (días) |         máx. 10 días |         máx. 20 días |         máx. 40 días |         máx. 60 días
+10                |         +0.02 (1670) |         +0.05 (1664) |         +0.07 (1657) |         +0.11 (1657)
+20                |         +0.03 (1376) |         +0.07 (1364) |         +0.10 (1357) |         +0.16 (1357)
+40                |         +0.02 (1156) |         +0.07 (1144) |         +0.09 (1139) |         +0.15 (1139)
+55                |         +0.02 (1032) |         +0.05 (1027) |         +0.06 (1020) |         +0.12 (1019)
+
+GANADORAS
+techo/stop (días) |         máx. 10 días |         máx. 20 días |         máx. 40 días |         máx. 60 días
+10                |                  52% |                  52% |                  47% |                  45%
+20                |                  52% |                  55% |                  51% |                  52%
+40                |                  51% |                  54% |                  52% |                  55%
+55                |                  51% |                  55% |                  52% |                  56%
+
+R MEDIO 2020-22 / 2023-26 (¿es estable?)
+techo/stop (días) |         máx. 10 días |         máx. 20 días |         máx. 40 días |         máx. 60 días
+10                |        +0.03 / +0.02 |        +0.05 / +0.05 |        +0.07 / +0.07 |        +0.13 / +0.11
+20                |        +0.04 / +0.02 |        +0.06 / +0.08 |        +0.06 / +0.12 |        +0.13 / +0.17
+40                |        +0.04 / +0.01 |        +0.06 / +0.07 |        +0.04 / +0.11 |        +0.10 / +0.18
+55                |        +0.03 / +0.01 |        +0.05 / +0.06 |        +0.04 / +0.08 |        +0.07 / +0.15
+
+LÍNEA DE BASE: R medio de comprar cualquier día sobre la SMA 200 (1 de cada 3 días), mismo stop y mismos días
+techo/stop (días) |         máx. 10 días |         máx. 20 días |         máx. 40 días |         máx. 60 días
+10                |                -0.18 |                -0.15 |                -0.12 |                -0.08
+20                |                -0.09 |                -0.06 |                -0.02 |                +0.03
+40                |                -0.05 |                -0.02 |                +0.01 |                +0.06
+55                |                -0.03 |                -0.01 |                +0.02 |                +0.07
+
+VENTAJA SOBRE LA LÍNEA DE BASE (R medio de la regla menos R medio de la base)
+techo/stop (días) |         máx. 10 días |         máx. 20 días |         máx. 40 días |         máx. 60 días
+10                |                +0.21 |                +0.20 |                +0.19 |                +0.19
+20                |                +0.12 |                +0.13 |                +0.12 |                +0.12
+40                |                +0.07 |                +0.09 |                +0.08 |                +0.08
+55                |                +0.05 |                +0.06 |                +0.04 |                +0.05
+
