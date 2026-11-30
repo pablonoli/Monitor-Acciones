@@ -265,6 +265,7 @@ button.simb { font-size: 13px; padding: 6px 12px; min-height: 32px; white-space:
       </table>
     </div>
     <div class="ley" id="accPie"></div>
+    <details id="accOtras" hidden><summary id="accOtrasT"></summary><div id="accOtrasC"></div></details>
   </section>
 
   <section class="panel cripto" id="cripto">
@@ -1429,7 +1430,7 @@ function calcularAcc(modoF = accModo, n = accN, estr = accEst) {
     const bloqueada = auto && !comprado && !!(bars.__autoBloq || [])[bars.length - 1];
     const modoAct = auto ? (bars.__autoModo || [])[bars.length - 1] || "" : "", usaRango = modoAct === "R";
     res.push({ s, t, parcialYa: !!t.parcialYa, mitad: t.fraccion > 0 && t.fraccion < 1, propio, rango, modoAct, usaRango, bloqueada, por, faltan: hc.faltan, det: auto ? enRangoInfo(bars, bars.length - 1) : null, pos, stopsRec, comprado, comprarYa, venderYa, permisoOk, mediasOk, gap, cerca, est,
-      ...eficiencia(bars), precio: bars[bars.length - 1].close, atr: d.atr && d.atr[s] ? d.atr[s][0] : null, low20: d.atr && d.atr[s] ? d.atr[s][1] : null, atrp: d.atr && d.atr[s] ? (d.atr[s][2] ?? d.atr[s][0] / bars[bars.length - 1].close) : null, sen: d.sen && d.sen[s] && d.sen[s][1] && ((d.atr && d.atr[s] ? (d.atr[s][2] ?? d.atr[s][0] / bars[bars.length - 1].close) : 0) >= 0.02) ? d.sen[s] : null, techo: d.tec && d.tec[s] ? d.tec[s] : null, e: r.estrategia, m: r.mantener, n: r.ops.length, ops: t.ops, bars });
+      ...eficiencia(bars), precio: bars[bars.length - 1].close, atr: d.atr && d.atr[s] ? d.atr[s][0] : null, low20: d.atr && d.atr[s] ? d.atr[s][1] : null, atrp: d.atr && d.atr[s] ? (d.atr[s][2] ?? d.atr[s][0] / bars[bars.length - 1].close) : null, sen: d.sen && d.sen[s] && d.sen[s][1] && ((d.atr && d.atr[s] ? (d.atr[s][2] ?? d.atr[s][0] / bars[bars.length - 1].close) : 0) >= 0.02) ? d.sen[s] : null, senX: d.sen && d.sen[s] && !(d.sen[s][1] && ((d.atr && d.atr[s] ? (d.atr[s][2] ?? d.atr[s][0] / bars[bars.length - 1].close) : 0) >= 0.02)) ? d.sen[s] : null, techo: d.tec && d.tec[s] ? d.tec[s] : null, e: r.estrategia, m: r.mantener, n: r.ops.length, ops: t.ops, bars });
   }
   return { res, mercado, spy };
 }
@@ -1508,6 +1509,7 @@ function pintarAcc() {
   const nF = id => res.filter(r => accCumple(r, id)).length;
   $("accFiltros").innerHTML = `<div class="ftar">${ACC_TARJ.map(([id, tx, cl]) => `<button type="button" class="${cl}" data-f="${id}" aria-pressed="${id === accFiltro}"><span class="k">${tx}</span><span class="v">${nF(id)}</span></button>`).join("")}</div><div class="fotros">${ACC_OTROS.map(([id, tx, cl]) => `<button type="button" class="${cl || ""}" data-f="${id}" aria-pressed="${id === accFiltro}">${tx}<b>${nF(id)}</b></button>`).join("")}</div>`;
   pintarSenHoy();
+  pintarOtras();
   pintarRanking();
   pintarFilasAcc();
 }
@@ -1588,6 +1590,12 @@ function celdaTecho(r) {
   const d = r.techo / r.precio - 1;
   return `<td class="num">${fmt(r.techo)}<br><span class="sub">${d < 0.0005 ? "en el cierre" : "a " + (100 * d).toLocaleString("es-AR", { maximumFractionDigits: 1 }) + "% sobre el cierre"}</span></td>`;
 }
+function pintarOtras() {
+  const el = $("accOtras"), otras = accRes.filter(r => r.senX).sort((a, b) => (a.senX[0] < b.senX[0] ? 1 : a.senX[0] > b.senX[0] ? -1 : a.s < b.s ? -1 : 1));
+  el.hidden = !otras.length; if (!otras.length) return;
+  $("accOtrasT").textContent = `Otras señales, no operar (${otras.length})`;
+  $("accOtrasC").innerHTML = `<table><thead><tr><th class="iz">Acción</th><th class="iz">Señal</th><th class="iz">Fecha</th><th>ATR %</th></tr></thead><tbody>${otras.map(r => `<tr><td class="iz"><b>${r.s}</b></td><td class="iz sub">${r.senX[1] ? "Strong" : "Verde"}</td><td class="iz sub">${fCorta(r.senX[0])}</td><td class="sub">${r.atrp != null ? (100 * r.atrp).toLocaleString("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%" : "—"}</td></tr>`).join("")}</tbody></table><p class="sub">Solo informativo: son círculos verdes comunes o Strong con volatilidad baja (ATR menor a 2%). En las pruebas rindieron poco, por eso no tienen aviso ni «Qué hacer».</p>`;
+}
 function pintarSenHoy() { $("senHoy").hidden = true; return;
   const el = $("senHoy"); if (!accDatos || !accDatos.ultimo) { el.hidden = true; return; }
   const hoy = accRes.filter(r => r.sen && r.sen[0] === accDatos.ultimo).sort((a, b) => b.sen[1] - a.sen[1] || (a.s < b.s ? -1 : 1));
@@ -1610,7 +1618,7 @@ function pintarFilasAcc() {
     return `<tr class="fila${abierta ? " abierta" : ""}" data-s="${r.s}" tabindex="0" aria-expanded="${abierta}">
       <td class="iz sim"><button type="button" class="mia" data-mia="${r.s}" aria-pressed="${!!accMias[r.s]}" aria-label="${accMias[r.s] ? "Es una acción que compré" : "Marcar que compré " + r.s}" title="${accMias[r.s] ? "Mi compra" : "Marcar que la compré (con el precio de hoy)"}">${accMias[r.s] ? "✓" : ""}</button>${r.s}${accMias[r.s] ? `<br><span class="sub ${r.precio >= accMias[r.s].p ? "pos" : "neg"}" style="font-weight:600">mía ${pctT(r.precio / accMias[r.s].p - 1)}</span>` : ""}</td>${celdaHacer(r)}<td class="num">${fmt(r.precio)}</td><td><button type="button" class="simb" data-sim="${r.s}" aria-label="Simular una compra de ${r.s}">Simular</button></td></tr>` + (abierta ? detalleAcc(r) : "");
   }).join("") || `<tr><td class="iz" colspan="4">No hay acciones para mostrar con ese filtro.</td></tr>`;
-  $("accPie").textContent = `${filas.length} de ${accRes.length} acciones. «Qué hacer» sigue tu regla: se opera solo el círculo verde Strong con ATR de 2% o más, comprando en la apertura siguiente a la señal (stop en el mínimo de 20 ruedas, mitad en +2R, cerrar todo en la rueda 20). Las demás señales verdes quedan para mirar. Tocá una fila para ver el gráfico y el resto de los datos (señal, ATR, techo, estrategia de medias, tendencia); con Simular calculás cuántos CEDEARs comprar.`;
+  $("accPie").textContent = `${filas.length} de ${accRes.length} acciones. «Qué hacer» sigue tu regla: se opera solo el círculo verde Strong con ATR de 2% o más, comprando en la apertura siguiente a la señal (stop en el mínimo de 20 ruedas, mitad en +2R, cerrar todo en la rueda 20). Las demás señales verdes están al final, en «Otras señales, no operar». Tocá una fila para ver el gráfico y el resto de los datos (señal, ATR, techo, estrategia de medias, tendencia); con Simular calculás cuántos CEDEARs comprar.`;
   if (accAbierta) { const r = accRes.find(x => x.s === accAbierta), cv = document.querySelector("#accTabla canvas"); ajustarDetalle(); if (r && cv) dibujarDetalle(cv, r); }
 }
 // Por qué se compró o vendió en cada operación: se mira la rueda anterior a la ejecución (la señal sale al cierre y se ejecuta en la apertura siguiente).
