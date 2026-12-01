@@ -1,0 +1,36 @@
+Acciones con datos 5m: 95 de 95
+BTCUSDT: 105120 velas
+ETHUSDT: 105120 velas
+SOLUSDT: 105120 velas
+
+CEDEARs (acciones EE.UU., 5m, 60 dias) | z>2.5, vol>1.5x | costo ida y vuelta 0.50%
+  Operaciones: 105 | ganadoras (neto): 16% | bruto prom -0.251% | NETO prom -0.751% | R neto prom -0.80 | factor de ganancia 0.12
+  Al azar (mismas reglas de salida): bruto prom -0.009% | neto prom -0.509% -> ventaja de la señal: -0.242% por operacion antes de costos
+  Primera mitad: neto -0.887% (52 ops) | segunda mitad: -0.617% (53 ops)
+  Riesgo medio por operacion (stop): 1.22% | operaciones por dia (promedio sobre 32 dias con señal): 3.3
+  Costo maximo para no perder: -0.251% ida y vuelta
+  Mas operados: SPY(5, -0.60%), HMY(4, -0.52%), HSY(4, -0.90%), PAAS(4, -1.13%), PLTR(4, -0.70%)
+
+Cripto (BTC/ETH/SOL, 5m, 1 año) | z>2.5, vol>1.5x | costo ida y vuelta 0.25%
+  Operaciones: 1183 | ganadoras (neto): 30% | bruto prom -0.001% | NETO prom -0.251% | R neto prom -0.32 | factor de ganancia 0.51
+  Al azar (mismas reglas de salida): bruto prom 0.025% | neto prom -0.225% -> ventaja de la señal: -0.026% por operacion antes de costos
+  Primera mitad: neto -0.241% (591 ops) | segunda mitad: -0.261% (592 ops)
+  Riesgo medio por operacion (stop): 1.09% | operaciones por dia (promedio sobre 309 dias con señal): 3.8
+  Costo maximo para no perder: -0.001% ida y vuelta
+  Mas operados: ETHUSDT(446, -0.24%), BTCUSDT(378, -0.22%), SOLUSDT(359, -0.30%)
+
+CEDEARs (acciones EE.UU., 5m, 60 dias) | z>1.5, vol>0x | costo ida y vuelta 0.50%
+  Operaciones: 854 | ganadoras (neto): 18% | bruto prom -0.069% | NETO prom -0.569% | R neto prom -0.61 | factor de ganancia 0.14
+  Al azar (mismas reglas de salida): bruto prom -0.017% | neto prom -0.517% -> ventaja de la señal: -0.052% por operacion antes de costos
+  Primera mitad: neto -0.659% (427 ops) | segunda mitad: -0.480% (427 ops)
+  Riesgo medio por operacion (stop): 1.28% | operaciones por dia (promedio sobre 58 dias con señal): 14.7
+  Costo maximo para no perder: -0.069% ida y vuelta
+  Mas operados: NKE(19, -0.43%), ABEV(17, -0.66%), SPY(16, -0.50%), F(15, -0.43%), RACE(15, -0.58%)
+
+Cripto (BTC/ETH/SOL, 5m, 1 año) | z>1.5, vol>0x | costo ida y vuelta 0.25%
+  Operaciones: 2500 | ganadoras (neto): 29% | bruto prom -0.011% | NETO prom -0.261% | R neto prom -0.40 | factor de ganancia 0.44
+  Al azar (mismas reglas de salida): bruto prom 0.003% | neto prom -0.247% -> ventaja de la señal: -0.015% por operacion antes de costos
+  Primera mitad: neto -0.272% (1250 ops) | segunda mitad: -0.251% (1250 ops)
+  Riesgo medio por operacion (stop): 0.93% | operaciones por dia (promedio sobre 350 dias con señal): 7.1
+  Costo maximo para no perder: -0.011% ida y vuelta
+  Mas operados: ETHUSDT(842, -0.27%), BTCUSDT(831, -0.25%), SOLUSDT(827, -0.27%)
