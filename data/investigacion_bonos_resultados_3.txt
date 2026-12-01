@@ -1,0 +1,29 @@
+=== 3a) Carry trade: vender dolares (MEP), 30 dias en pesos a tasa BADLAR, volver a comprar dolares ===
+Ventanas de 30 dias: 2124 (2021-01-04 a 2026-10-28) | tasa BADLAR hoy: 22.1% TNA (~1.81% por 30 dias)
+Resultado en DOLARES por 30 dias: promedio 0.63% | mediana 0.58% | ganancia en 56% de las veces | peor -25.5% | mejor 33.1% | P10 -7.3%
+  entrando en 2021: prom -0.06% | gana  52% | peor -11.2%
+  entrando en 2022: prom  0.54% | gana  56% | peor -25.5%
+  entrando en 2023: prom -2.35% | gana  46% | peor -19.4%
+  entrando en 2024: prom  4.41% | gana  69% | peor -17.2%
+  entrando en 2025: prom  0.55% | gana  48% | peor -14.0%
+  entrando en 2026: prom  0.69% | gana  67% | peor  -9.6%
+Veces que se perdio mas de 5% en dolares en 30 dias: 16%
+Ultimos 12 meses de entradas: prom 0.86% | gana 70% | peor -9.6%
+
+=== 3b) Tasa fija en pesos vs inflacion (a ~mensual) ===
+Meses: 70 | tasa BADLAR supero a la inflacion en 27% | real mensual promedio -0.94%
+  2021: inflacion prom 3.5%/mes | tasa prom 2.8%/mes | real prom -0.65% | tasa gano  17%
+  2022: inflacion prom 5.7%/mes | tasa prom 4.4%/mes | real prom -1.26% | tasa gano  17%
+  2023: inflacion prom 10.0%/mes | tasa prom 7.9%/mes | real prom -1.81% | tasa gano  25%
+  2024: inflacion prom 6.8%/mes | tasa prom 4.5%/mes | real prom -2.03% | tasa gano  25%
+  2025: inflacion prom 2.3%/mes | tasa prom 2.9%/mes | real prom  0.57% | tasa gano  67%
+  2026: inflacion prom 2.4%/mes | tasa prom 2.0%/mes | real prom -0.36% | tasa gano  10%
+  Ultimos 6 meses: inflacion [0.021, 0.019, 0.021, 0.017, 0.019, 0.022] | tasa [0.0175, 0.017, 0.0175, 0.0187, 0.0185, 0.0186]
+
+Ventanas 30 dias: tasa fija (BADLAR) vs UVA (aprox. CER sin sobretasa): la tasa fija gana 29% | dif prom -1.01% | peor -16.94% | mejor 3.55%
+  2021: tasa fija gana  15% | dif prom -0.65%
+  2022: tasa fija gana  11% | dif prom -1.13%
+  2023: tasa fija gana  41% | dif prom -0.42%
+  2024: tasa fija gana  19% | dif prom -3.98%
+  2025: tasa fija gana  68% | dif prom  0.62%
+  2026: tasa fija gana  21% | dif prom -0.41%
