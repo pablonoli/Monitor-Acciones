@@ -231,8 +231,9 @@ button.simb { font-size: 13px; padding: 6px 12px; min-height: 32px; white-space:
     <div class="aviso" id="accAviso" hidden></div>
     <div class="veredicto" id="accHoy" hidden></div>
     <div role="group" aria-label="Qué mostrar" id="accFiltros"></div>
+    <div class="sincro"><button type="button" id="actBtn">↻ Actualizar precios</button> <span class="sub" id="actMsg" role="status"></span></div>
     <div class="sincro"><button type="button" id="miasSync">☁ Sincronizar mis compras</button> <span class="sub" id="miasMsg" role="status"></span></div>
-    <div class="mibloque" id="miasTok" hidden><b>Conectar con GitHub (una sola vez)</b><span class="sub">Pegá tu token de GitHub (permiso Contents: lectura y escritura, solo sobre Monitor-Acciones). Se guarda solo en este navegador.</span><div class="mfila"><input type="password" id="miasTokIn" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Token de GitHub"></div><div class="botfila"><button type="button" class="mini" id="miasTokOk">Guardar y sincronizar</button><button type="button" class="mini" id="miasTokNo">Cancelar</button></div></div>
+    <div class="mibloque" id="miasTok" hidden><b>Conectar con GitHub (una sola vez)</b><span class="sub">Pegá tu token de GitHub (solo sobre Monitor-Acciones, con permisos Contents y Actions: lectura y escritura). Se guarda solo en este navegador.</span><div class="mfila"><input type="password" id="miasTokIn" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Token de GitHub"></div><div class="botfila"><button type="button" class="mini" id="miasTokOk">Guardar y seguir</button><button type="button" class="mini" id="miasTokNo">Cancelar</button></div></div>
     <details class="ajustes" id="rankDet">
       <summary>Mayores ganancias y pérdidas de tu estrategia (Strong con ATR de 2% o más, desde 2024)</summary>
       <div class="controles" role="group" aria-label="Año de la señal"><span class="sub">Año</span><div class="chips" id="rankAnio"></div></div>
@@ -1941,13 +1942,53 @@ async function sincronizarMias() {
   pintarAcc(); btn.disabled = false;
 }
 $("miasSync").addEventListener("click", () => { if (tkM()) sincronizarMias(); else { $("miasTok").hidden = false; $("miasTokIn").focus(); } });
-$("miasTokNo").addEventListener("click", () => { $("miasTok").hidden = true; $("miasTokIn").value = ""; });
+$("miasTokNo").addEventListener("click", () => { $("miasTok").hidden = true; $("miasTokIn").value = ""; quiereAct = false; actDecir(""); });
 $("miasTokOk").addEventListener("click", () => {
   const t = $("miasTokIn").value.trim(); if (!t) { $("miasTokIn").focus(); return; }
   try { localStorage.setItem("gh_token", t); } catch (_) {}
-  $("miasTokIn").value = ""; $("miasTok").hidden = true; sincronizarMias();
+  $("miasTokIn").value = ""; $("miasTok").hidden = true;
+  if (quiereAct) { quiereAct = false; actualizarPrecios(); } else sincronizarMias();
 });
 $("miasTokIn").addEventListener("keydown", e => { if (e.key === "Enter") $("miasTokOk").click(); });
+// Botón «Actualizar precios»: le pide a GitHub que corra «Tendencia acciones» (el mismo proceso de todos los días) y espera los datos nuevos.
+// Usa el mismo token que «Sincronizar mis compras»; necesita además el permiso Actions (lectura y escritura).
+let actEn = false, quiereAct = false;
+const actDecir = t => { $("actMsg").textContent = t; };
+const ACC_API = `https://api.github.com/repos/${REPO_M}/contents/data/tendencia_acciones.json?ref=main`;
+async function leerAccFresco() {
+  const t = tkM();
+  try {
+    const r = await fetch(ACC_API + "&t=" + Date.now(), { cache: "no-store", headers: Object.assign({ Accept: "application/vnd.github.raw" }, t ? { Authorization: "Bearer " + t } : {}) });
+    if (r.ok) return await r.json();
+  } catch (_) {}
+  return null;
+}
+async function actualizarPrecios() {
+  if (actEn) return;
+  const t = tkM();
+  if (!t) { quiereAct = true; $("miasTok").hidden = false; $("miasTokIn").focus(); actDecir("Para actualizar necesito conectarte con GitHub (una sola vez)."); return; }
+  const btn = $("actBtn"); actEn = true; btn.disabled = true; actDecir("Pidiendo la actualización a GitHub…");
+  const genAntes = accDatos && accDatos.gen;
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO_M}/actions/workflows/tendencia.yml/dispatches`, { method: "POST", headers: { Authorization: "Bearer " + t, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" }, body: JSON.stringify({ ref: "main" }) });
+    if (r.status !== 204) {
+      if (r.status === 401) { try { localStorage.removeItem("gh_token"); } catch (_) {} actDecir("GitHub rechazó el token. Tocá de nuevo el botón y pegá uno nuevo."); }
+      else if (r.status === 403 || r.status === 404) actDecir("El token no tiene permiso Actions (lectura y escritura) sobre Monitor-Acciones. Agregáselo en GitHub y probá de nuevo.");
+      else actDecir("GitHub no aceptó el pedido (error " + r.status + "). Probá de nuevo en un rato.");
+      actEn = false; btn.disabled = false; return;
+    }
+  } catch (_) { actDecir("Sin conexión con GitHub. Probá de nuevo."); actEn = false; btn.disabled = false; return; }
+  const ini = Date.now();
+  for (;;) {
+    await new Promise(ok => setTimeout(ok, 15000));
+    const seg = Math.round((Date.now() - ini) / 1000), d = await leerAccFresco();
+    if (d && d.gen && d.gen !== genAntes) { accDatos = d; pintarAcc(); actDecir("Listo ✓ Precios actualizados a las " + new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false }) + " h."); break; }
+    if (seg > 420) { actDecir("GitHub todavía no terminó. Mirá en Actions → «Tendencia acciones» o recargá la página en unos minutos."); break; }
+    actDecir(`Actualizando… ${seg} s (suele tardar 2 a 4 minutos)`);
+  }
+  actEn = false; btn.disabled = false;
+}
+$("actBtn").addEventListener("click", actualizarPrecios);
 traerMias();
 
 cargarAcc();
