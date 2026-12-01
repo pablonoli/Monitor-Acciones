@@ -1,0 +1,62 @@
+Acciones 5m: 94 | 1h: 94
+Cripto 5m: 105120 velas | 1h: 26280 velas
+
+RUPTURAS 1h - acciones EE.UU. (2 años) | ruptura z>2.5, vol>1.5x | costo 0.40%
+  Operaciones: 1600 | ganadoras: 43% | bruto prom 0.043% | NETO prom -0.357% | factor de ganancia 0.75
+  Al azar: bruto 0.247% | ventaja de la señal antes de costos: -0.204%
+  Mitades: -0.351% / -0.364% | riesgo medio 3.94%
+
+RUPTURAS 1h - cripto (3 años) | ruptura z>2.5, vol>1.5x | costo 0.25%
+  Operaciones: 315 | ganadoras: 47% | bruto prom 0.231% | NETO prom -0.019% | factor de ganancia 0.98
+  Al azar: bruto 0.178% | ventaja de la señal antes de costos: 0.053%
+  Mitades: 0.044% / -0.081% | riesgo medio 3.48%
+
+RUPTURAS 1h - acciones EE.UU. (2 años) | ruptura z>1.5, vol>0x | costo 0.40%
+  Operaciones: 2991 | ganadoras: 45% | bruto prom 0.194% | NETO prom -0.206% | factor de ganancia 0.84
+  Al azar: bruto 0.205% | ventaja de la señal antes de costos: -0.011%
+  Mitades: -0.219% / -0.194% | riesgo medio 3.71%
+
+RUPTURAS 1h - cripto (3 años) | ruptura z>1.5, vol>0x | costo 0.25%
+  Operaciones: 591 | ganadoras: 46% | bruto prom 0.103% | NETO prom -0.147% | factor de ganancia 0.89
+  Al azar: bruto 0.127% | ventaja de la señal antes de costos: -0.024%
+  Mitades: -0.190% / -0.104% | riesgo medio 3.34%
+
+CAIDAS 5m - acciones EE.UU. (60 dias) | caida z>2.5, vol>1.5x | costo 0.40%
+  Operaciones: 39 | ganadoras: 23% | bruto prom -0.046% | NETO prom -0.446% | factor de ganancia 0.13
+  Al azar: bruto 0.020% | ventaja de la señal antes de costos: -0.066%
+  Mitades: -0.505% / -0.390% | riesgo medio 0.45%
+
+CAIDAS 5m - cripto (1 año) | caida z>2.5, vol>1.5x | costo 0.25%
+  Operaciones: 236 | ganadoras: 31% | bruto prom -0.014% | NETO prom -0.264% | factor de ganancia 0.28
+  Al azar: bruto -0.031% | ventaja de la señal antes de costos: 0.017%
+  Mitades: -0.286% / -0.241% | riesgo medio 0.34%
+
+CAIDAS 1h - acciones EE.UU. (2 años) | caida z>2.5, vol>1.5x | costo 0.40%
+  Operaciones: 906 | ganadoras: 35% | bruto prom 0.175% | NETO prom -0.225% | factor de ganancia 0.81
+  Al azar: bruto 0.304% | ventaja de la señal antes de costos: -0.129%
+  Mitades: -0.134% / -0.315% | riesgo medio 1.45%
+
+CAIDAS 1h - cripto (3 años) | caida z>2.5, vol>1.5x | costo 0.25%
+  Operaciones: 126 | ganadoras: 29% | bruto prom -0.259% | NETO prom -0.509% | factor de ganancia 0.56
+  Al azar: bruto 0.065% | ventaja de la señal antes de costos: -0.324%
+  Mitades: -0.554% / -0.465% | riesgo medio 1.44%
+
+CAIDAS 5m - acciones EE.UU. (60 dias) | caida z>1.5, vol>0x | costo 0.40%
+  Operaciones: 414 | ganadoras: 18% | bruto prom -0.060% | NETO prom -0.460% | factor de ganancia 0.16
+  Al azar: bruto -0.006% | ventaja de la señal antes de costos: -0.055%
+  Mitades: -0.435% / -0.486% | riesgo medio 0.44%
+
+CAIDAS 5m - cripto (1 año) | caida z>1.5, vol>0x | costo 0.25%
+  Operaciones: 881 | ganadoras: 31% | bruto prom 0.023% | NETO prom -0.227% | factor de ganancia 0.35
+  Al azar: bruto -0.002% | ventaja de la señal antes de costos: 0.025%
+  Mitades: -0.238% / -0.216% | riesgo medio 0.33%
+
+CAIDAS 1h - acciones EE.UU. (2 años) | caida z>1.5, vol>0x | costo 0.40%
+  Operaciones: 2038 | ganadoras: 36% | bruto prom 0.226% | NETO prom -0.174% | factor de ganancia 0.85
+  Al azar: bruto 0.248% | ventaja de la señal antes de costos: -0.022%
+  Mitades: 0.017% / -0.365% | riesgo medio 1.46%
+
+CAIDAS 1h - cripto (3 años) | caida z>1.5, vol>0x | costo 0.25%
+  Operaciones: 283 | ganadoras: 34% | bruto prom 0.012% | NETO prom -0.238% | factor de ganancia 0.77
+  Al azar: bruto 0.047% | ventaja de la señal antes de costos: -0.035%
+  Mitades: -0.086% / -0.390% | riesgo medio 1.39%
