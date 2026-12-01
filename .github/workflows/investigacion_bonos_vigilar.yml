@@ -1,0 +1,21 @@
+name: Bonos - vigilar mercado
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/bonos_vigilar.py"
+      - ".github/workflows/investigacion_bonos_vigilar.yml"
+permissions:
+  contents: write
+concurrency:
+  group: vigilar
+  cancel-in-progress: false
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python scripts/bonos_vigilar.py
