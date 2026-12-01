@@ -1,1 +1,142 @@
-FALLA BCRA: HTTP Error 410: Gone
+variables: 1000
+  id=7 | Tasa de interés BADLAR de bancos privados | ult=2026-11-27 22.0625
+  id=35 | Tasa de interés BADLAR de bancos privados | ult=2026-11-27 24.42
+  id=44 | Tasa de interes TAMAR de bancos privados  | ult=2026-11-27 23.3125
+  id=45 | Tasa de interés TAMAR de bancos privados | ult=2026-11-27 25.96
+  id=52 | Efecto monetario de las operaciones de pases  | ult=2026-11-25 0.0
+  id=55 | Efecto monetario de los intereses, primas y remuneración de cuentas corrientes asociados a op. de pases, LELIQ | ult=2026-11-25 0.0
+  id=135 | Tasa de interés TAMAR de bancos públicos y privados | ult=2026-11-27 22.9375
+  id=136 | Tasa de interés TAMAR de bancos privados | ult=2026-11-27 23.3125
+  id=137 | Tasa de interés TAMAR de bancos privados | ult=2026-11-27 25.9575
+  id=138 | Tasa de interés BADLAR de bancos públicos y privados | ult=2026-11-27 21.6875
+  id=139 | Tasa de interés BADLAR de bancos privados | ult=2026-11-27 22.0625
+  id=140 | Tasa de interés BADLAR de bancos privados | ult=2026-11-27 24.4232
+  id=150 | Tasa de interés por operaciones de pases entre terceros a 1 día | ult=2026-11-27 21.72
+  id=151 | Operaciones de pases entre terceros a 1 día | ult=2026-11-27 2201917.0
+  id=152 | Pases pasivos para el BCRA (incluye pases pasivos con fci) | ult=2026-11-27 0.0
+  id=153 | Pases pasivos para el BCRA con fondos comunes de inversión | ult=2026-11-27 0.0
+  id=154 | Pases activos para el BCRA | ult=2026-11-27 0.0
+  id=160 | Tasas de interés de política monetaria | ult=2025-07-10 29.0
+  id=161 | Tasas de interés de política monetaria | ult=2025-07-10 33.63
+  id=162 | Tasa de interés por pases pasivos para el BCRA a 1 día | ult=2024-07-19 40.0
+  id=163 | Tasa de interés por pases pasivos para el BCRA a 7 días | ult=2022-02-04 32.0
+  id=164 | Tasa de interés por pases activos para el BCRA a 1 día | ult=2025-07-10 33.0
+  id=165 | Tasa de interés por pases activos para el BCRA a 7 días | ult=2025-07-10 33.0
+  id=191 | Margen sobre BADLAR bancos privados de NOBAC de 9 meses | ult=2012-09-04 -1.9944
+  id=193 | Margen sobre BADLAR total de NOBAC de 2 años | ult=2006-02-07 6.194
+  id=194 | Margen sobre BADLAR bancos privados de NOBAC de 2 años | ult=2011-10-11 0.86
+  id=259 | Depósitos a plazo fijo de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamental | ult=2026-09-30 12896861.0
+  id=260 | Depósitos en plazo fijo de la administración central | ult=2026-09-30 5494483.0
+  id=261 | Depósitos en plazo fijo de las entidades descentralizadas | ult=2026-09-30 1669962.0
+  id=262 | Depósitos en plazo fijo de los gobiernos provinciales | ult=2026-09-30 4239736.0
+  id=263 | Depósitos en plazo fijo de los gobiernos municipales | ult=2026-09-30 1485758.0
+  id=264 | Depósitos en plazo fijo de los gobiernos de corporaciones integubernamentales | ult=2026-09-30 6924.0
+  id=265 | Depósitos en plazo fijo de empresas y otros entes públicos nacionales | ult=2026-09-30 1014309.0
+  id=266 | Depósitos en plazo fijo de empresas y otros entes públicos provinciales | ult=2026-09-30 481532.0
+  id=267 | Depósitos en plazo fijo de empresas y otros entes públicos municipales | ult=2026-09-30 25428.0
+  id=268 | Depósitos en plazo fijo de empresas y otros entes públicos intergubernamentales | ult=2026-09-30 55070.0
+  id=299 | Depósitos a plazo fijo de los gobiernos nacional, provinciales, municipales y corporaciones intergubernamental | ult=2026-09-30 1469413.0
+  id=300 | Depósitos en plazo fijo de la administración central | ult=2026-09-30 26182.0
+  id=301 | Depósitos en plazo fijo de las entidades descentralizadas | ult=2026-09-30 787408.0
+  id=302 | Depósitos en plazo fijo de los gobiernos provinciales | ult=2026-09-30 489348.0
+  id=303 | Depósitos en plazo fijo de los gobiernos municipales | ult=2026-09-30 22290.0
+  id=304 | Depósitos en plazo fijo de los gobiernos de corporaciones integubernamentales | ult=2026-09-30 144186.0
+  id=305 | Depósitos en plazo fijo de empresas y otros entes públicos nacionales | ult=2026-09-30 317050.0
+  id=306 | Depósitos en plazo fijo de empresas y otros entes públicos provinciales | ult=2026-09-30 189085.0
+  id=307 | Depósitos en plazo fijo de empresas y otros entes públicos municipales | ult=2026-09-30 0.0
+  id=308 | Depósitos en plazo fijo de empresas y otros entes públicos intergubernamentales | ult=2026-09-30 3481.0
+  id=325 | Utilización de fondos unificados de la provincia de Catamarca | ult=2026-09-30 99957.0
+  id=326 | Total de préstamos a la provincia de Catamarca | ult=2026-09-30 52049.0
+  id=327 | Total de depósitos de la provincia de Catamarca | ult=2026-09-30 217475.0
+  id=393 | Depósitos a plazo fijo de la Ciudad Autónoma de Buenos Aires | ult=2026-09-30 777604.0
+  id=396 | Depósitos a plazo fijo de la provincia de Buenos Aires | ult=2026-09-30 614314.0
+  id=397 | Depósitos en cuentas corrientes de la provincia de Catamarca | ult=2026-09-30 204478.0
+  id=398 | Depósitos en caja de ahorros de la provincia de Catamarca | ult=2026-09-30 1333.0
+  id=399 | Depósitos a plazo fijo de la provincia de Catamarca | ult=2026-09-30 664.0
+  id=402 | Depósitos a plazo fijo de la provincia de Córdoba | ult=2026-09-30 1174265.0
+  id=405 | Depósitos a plazo fijo de la provincia de Corrientes | ult=2026-09-30 151877.0
+  id=408 | Depósitos a plazo fijo de la provincia de Chaco | ult=2026-09-30 53143.0
+  id=411 | Depósitos a plazo fijo de la provincia de Chubut | ult=2026-09-30 48181.0
+  id=414 | Depósitos a plazo fijo de la provincia de Entre Ríos | ult=2026-09-30 11903.0
+  id=417 | Depósitos a plazo fijo de la provincia de Formosa | ult=2026-09-30 9364.0
+  id=420 | Depósitos a plazo fijo de la provincia de Jujuy | ult=2026-09-30 27001.0
+  id=423 | Depósitos a plazo fijo de la provincia de La Pampa | ult=2026-09-30 121834.0
+  id=426 | Depósitos a plazo fijo de la provincia de La Rioja | ult=2026-09-30 453.0
+  id=429 | Depósitos a plazo fijo de la provincia de Mendoza | ult=2026-09-30 34450.0
+  id=432 | Depósitos a plazo fijo de la provincia de Misiones | ult=2026-09-30 49270.0
+  id=435 | Depósitos a plazo fijo de la provincia de Neuquén | ult=2026-09-30 159055.0
+  id=438 | Depósitos a plazo fijo de la provincia de Rio Negro | ult=2026-09-30 1054.0
+  id=441 | Depósitos a plazo fijo de la provincia de Salta | ult=2026-09-30 205836.0
+  id=444 | Depósitos a plazo fijo de la provincia de San Juan | ult=2026-09-30 55248.0
+  id=447 | Depósitos a plazo fijo de la provincia de San Luis | ult=2026-09-30 70070.0
+  id=450 | Depósitos a plazo fijo de la provincia de Santa Cruz | ult=2026-09-30 95226.0
+  id=453 | Depósitos a plazo fijo de la provincia de Santa Fe | ult=2026-09-30 29744.0
+  id=456 | Depósitos a plazo fijo de la provincia de Santiago del Estero | ult=2026-09-30 513297.0
+  id=459 | Depósitos a plazo fijo de la provincia de Tierra del Fuego | ult=2026-09-30 74.0
+  id=462 | Depósitos a plazo fijo de la provincia de Tucumán | ult=2026-09-30 35800.0
+  id=467 | Total de préstamos a la provincia de Catamarca | ult=2026-09-30 0.0
+  id=468 | Total de depósitos de la provincia de Catamarca | ult=2026-09-30 39128.0
+  id=517 | Total de préstamos a municipios de la provincia de Catamarca | ult=2026-09-30 106.0
+  id=518 | Total de depósitos de municipios de la provincia de Catamarca | ult=2026-09-30 42423.0
+  id=563 | Depósitos en plazo fijo de municipios de la PBA | ult=2026-09-30 695754.0
+  id=566 | Depósitos en plazo fijo de municipios del GBA | ult=2026-09-30 512677.0
+  id=569 | Depósitos a plazo fijo de municipios no incluidos en el GBA | ult=2026-09-30 183077.0
+  id=570 | Depósitos en cuentas corrientes de municipios de la provincia de Catamarca | ult=2026-09-30 13388.0
+  id=571 | Depósitos en caja de ahorros de municipios de la provincia de Catamarca | ult=2026-09-30 25.0
+  id=572 | Depósitos a plazo fijo de municipios de la provincia de Catamarca | ult=2026-09-30 28994.0
+  id=575 | Depósitos a plazo fijo de municipios de la provincia de Córdoba | ult=2026-09-30 76844.0
+  id=578 | Depósitos a plazo fijo de municipios de la provincia de Corrientes | ult=2026-09-30 21572.0
+  id=581 | Depósitos a plazo fijo de municipios de la provincia de Chaco | ult=2026-09-30 9237.0
+  id=584 | Depósitos a plazo fijo de municipios de la provincia de Chubut | ult=2026-09-30 21837.0
+  id=587 | Depósitos a plazo fijo de municipios de la provincia de Entre Ríos | ult=2026-09-30 102783.0
+  id=590 | Depósitos a plazo fijo de municipios de la provincia de Formosa | ult=2026-09-30 146.0
+  id=593 | Depósitos a plazo fijo de municipios de la provincia de Jujuy | ult=2026-09-30 18555.0
+  id=596 | Depósitos a plazo fijo de municipios de la provincia de la Pampa | ult=2026-09-30 10141.0
+  id=599 | Depósitos a plazo fijo de municipios de la provincia de la Rioja | ult=2026-09-30 0.0
+  id=602 | Depósitos a plazo fijo de municipios de la provincia de Mendoza | ult=2026-09-30 32351.0
+  id=605 | Depósitos a plazo fijo de municipios de la provincia de Misiones | ult=2026-09-30 13428.0
+  id=608 | Depósitos a plazo fijo de municipios de la provincia de Neuquén | ult=2026-09-30 159805.0
+  id=611 | Depósitos a plazo fijo de municipios de la provincia de Rio Negro | ult=2026-09-30 42420.0
+  id=614 | Depósitos a plazo fijo de municipios de la provincia de Salta | ult=2026-09-30 3291.0
+  id=617 | Depósitos a plazo fijo de municipios de la provincia de San Juan | ult=2026-09-30 48526.0
+  id=620 | Depósitos a plazo fijo de municipios de la provincia de San Luis | ult=2026-09-30 2154.0
+  id=623 | Depósitos a plazo fijo de municipios de la provincia de Santa Cruz | ult=2026-09-30 42625.0
+  id=626 | Depósitos a plazo fijo de municipios de la provincia de Santa Fe | ult=2026-09-30 129517.0
+  id=629 | Depósitos a plazo fijo de municipios de la provincia de Santiago del Estero | ult=2026-09-30 7232.0
+  id=632 | Depósitos a plazo fijo de municipios de la provincia de Tierra del Fuego | ult=2026-09-30 309.0
+  id=635 | Depósitos a plazo fijo de municipios de la provincia de Tucumán | ult=2026-09-30 18231.0
+  id=642 | Total de préstamos a municipios de Catamarca | ult=2026-09-30 5.0
+  id=643 | Total de depósitos de municipios de la provincia de Catamarca | ult=2026-09-30 0.0
+  id=690 | Total de préstamos a empresas provinciales de la provincia de Catamarca | ult=2026-09-30 0.0
+  id=691 | Total de depósitos de empresas provinciales de la provincia de Catamarca | ult=2026-09-30 0.0
+  id=738 | Total de préstamos a empresas provinciales de la provincia de Catamarca | ult=2026-09-30 4.0
+  id=739 | Total de depósitos de empresas provinciales de la provincia de Catamarca | ult=2026-09-30 7069.0
+  id=788 | Total de préstamos a empresas municipales de la provincia de Catamarca | ult=2026-09-30 0.0
+  id=789 | Total de depósitos de empresas municipales de la provincia de Catamarca | ult=2026-09-30 143.0
+  id=838 | Total de préstamos a empresas municipales de la provincia de Catamarca | ult=2026-09-30 0.0
+  id=839 | Total de depósitos de empresas municipales de la provincia de Catamarca | ult=2026-09-30 0.0
+  serie 7: 1434 filas, ej=[{'fecha': '2026-11-27', 'valor': 22.0625}] ... [{'fecha': '2021-01-04', 'valor': 34.0625}]
+  serie 35: 1434 filas, ej=[{'fecha': '2026-11-27', 'valor': 24.42}] ... [{'fecha': '2021-01-04', 'valor': 39.88}]
+  serie 44: 519 filas, ej=[{'fecha': '2026-11-27', 'valor': 23.3125}] ... [{'fecha': '2024-10-01', 'valor': 44.1875}]
+  serie 45: 519 filas, ej=[{'fecha': '2026-11-27', 'valor': 25.96}] ... [{'fecha': '2024-10-01', 'valor': 54.27}]
+  serie 52: 1432 filas, ej=[{'fecha': '2026-11-25', 'valor': 0.0}] ... [{'fecha': '2021-01-04', 'valor': 144878.8462}]
+  serie 55: 1432 filas, ej=[{'fecha': '2026-11-25', 'valor': 0.0}] ... [{'fecha': '2021-01-04', 'valor': 9055.3251}]
+  serie 135: 519 filas, ej=[{'fecha': '2026-11-27', 'valor': 22.9375}] ... [{'fecha': '2024-10-01', 'valor': 40.75}]
+  serie 136: 519 filas, ej=[{'fecha': '2026-11-27', 'valor': 23.3125}] ... [{'fecha': '2024-10-01', 'valor': 44.1875}]
+  serie 137: 519 filas, ej=[{'fecha': '2026-11-27', 'valor': 25.9575}] ... [{'fecha': '2024-10-01', 'valor': 54.2695}]
+  serie 138: 1434 filas, ej=[{'fecha': '2026-11-27', 'valor': 21.6875}] ... [{'fecha': '2021-01-04', 'valor': 33.375}]
+  serie 139: 1434 filas, ej=[{'fecha': '2026-11-27', 'valor': 22.0625}] ... [{'fecha': '2021-01-04', 'valor': 34.0625}]
+  serie 140: 1434 filas, ej=[{'fecha': '2026-11-27', 'valor': 24.4232}] ... [{'fecha': '2021-01-04', 'valor': 39.8833}]
+  serie 150: 1433 filas, ej=[{'fecha': '2026-11-27', 'valor': 21.72}] ... [{'fecha': '2021-01-04', 'valor': 33.18}]
+  serie 151: 1434 filas, ej=[{'fecha': '2026-11-27', 'valor': 2201917.0}] ... [{'fecha': '2021-01-04', 'valor': 2860.0}]
+  serie 152: 1434 filas, ej=[{'fecha': '2026-11-27', 'valor': 0.0}] ... [{'fecha': '2021-01-04', 'valor': 996555.0}]
+  serie 153: 1434 filas, ej=[{'fecha': '2026-11-27', 'valor': 0.0}] ... [{'fecha': '2021-01-04', 'valor': 0.0}]
+  serie 154: 1434 filas, ej=[{'fecha': '2026-11-27', 'valor': 0.0}] ... [{'fecha': '2021-01-04', 'valor': 0.0}]
+  serie 160: 1100 filas, ej=[{'fecha': '2025-07-10', 'valor': 29.0}] ... [{'fecha': '2021-01-04', 'valor': 38.0}]
+  serie 161: 1100 filas, ej=[{'fecha': '2025-07-10', 'valor': 33.63}] ... [{'fecha': '2021-01-04', 'valor': 45.436}]
+  serie 162: 864 filas, ej=[{'fecha': '2024-07-19', 'valor': 40.0}] ... [{'fecha': '2021-01-04', 'valor': 32.0}]
+  serie 163: 269 filas, ej=[{'fecha': '2022-02-04', 'valor': 32.0}] ... [{'fecha': '2021-01-04', 'valor': 36.5}]
+  serie 164: 1100 filas, ej=[{'fecha': '2025-07-10', 'valor': 33.0}] ... [{'fecha': '2021-01-04', 'valor': 42.7}]
+  serie 165: 238 filas, ej=[{'fecha': '2025-07-10', 'valor': 33.0}] ... [{'fecha': '2024-07-18', 'valor': 48.0}]
+  serie 191: 0 filas, ej=[] ... []
+  serie 193: 0 filas, ej=[] ... []
