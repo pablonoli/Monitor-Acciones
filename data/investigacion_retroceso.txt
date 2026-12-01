@@ -1,0 +1,78 @@
+ENTRAR EN LA APERTURA O ESPERAR UN RETROCESO. 363 acciones con CEDEAR, señales desde 2020-01-01, ATR% >= 2%. Costo 0.15% por lado.
+Plan: stop en el mínimo de 20 ruedas de la señal, vende la mitad a +2R (stop a la entrada), cierra a las 20 ruedas. Órdenes límite válidas 5 ruedas.
+Ejemplo en pesos: capital $4.000.000. riesgo 1% = $40.000 por operación; «$ por operación» = R medio × 40.000.
+Límites: solo acciones que hoy cotizan (sobreviven), sin dividendos, señales superpuestas de una misma acción cuentan por separado, precios en USD de la acción (sin dólar CCL).
+
+===== STRONG + ATR>=2% (tu estrategia): 2024 señales =====
+  A) apertura siguiente (actual)      : R medio +0.09 ±0.02 | ganadoras  52% |    +3.701 $ por operación
+  B1 -0,5 ATR             : se ejecuta en  72% (1449) | R medio +0.10 ±0.02 | ganadoras  52% |    +3.887 $ por operación
+      esas mismas con A (apertura)   : R medio -0.02 ±0.02 | ganadoras  45% |      -774 $ por operación
+      las que NO se ejecutaron con A : R medio +0.37 ±0.03 | ganadoras  70% |   +14.978 $ por operación
+      R por señal (no ejecutadas = 0): +0.07  contra A: +0.09
+  B2 -1 ATR               : se ejecuta en  49% (985) | R medio +0.10 ±0.03 | ganadoras  52% |    +3.920 $ por operación
+      esas mismas con A (apertura)   : R medio -0.11 ±0.02 | ganadoras  39% |    -4.580 $ por operación
+      las que NO se ejecutaron con A : R medio +0.29 ±0.02 | ganadoras  65% |   +11.551 $ por operación
+      R por señal (no ejecutadas = 0): +0.05  contra A: +0.09
+  B3 -3%                  : se ejecuta en  57% (1151) | R medio +0.11 ±0.03 | ganadoras  52% |    +4.228 $ por operación
+      esas mismas con A (apertura)   : R medio -0.06 ±0.02 | ganadoras  43% |    -2.268 $ por operación
+      las que NO se ejecutaron con A : R medio +0.29 ±0.03 | ganadoras  64% |   +11.570 $ por operación
+      R por señal (no ejecutadas = 0): +0.06  contra A: +0.09
+  B4 -5%                  : se ejecuta en  39% (782) | R medio +0.14 ±0.04 | ganadoras  51% |    +5.613 $ por operación
+      esas mismas con A (apertura)   : R medio -0.12 ±0.03 | ganadoras  38% |    -4.838 $ por operación
+      las que NO se ejecutaron con A : R medio +0.23 ±0.02 | ganadoras  61% |    +9.077 $ por operación
+      R por señal (no ejecutadas = 0): +0.05  contra A: +0.09
+  B5 vuelve al techo roto : se ejecuta en  41% (836) | R medio +0.12 ±0.03 | ganadoras  53% |    +4.645 $ por operación
+      esas mismas con A (apertura)   : R medio -0.09 ±0.03 | ganadoras  41% |    -3.637 $ por operación
+      las que NO se ejecutaron con A : R medio +0.22 ±0.02 | ganadoras  60% |    +8.864 $ por operación
+      R por señal (no ejecutadas = 0): +0.05  contra A: +0.09
+
+===== VERDE (Strong o no) + ATR>=2%: 6808 señales =====
+  A) apertura siguiente (actual)      : R medio +0.08 ±0.01 | ganadoras  52% |    +3.189 $ por operación
+  B1 -0,5 ATR             : se ejecuta en  70% (4795) | R medio +0.07 ±0.01 | ganadoras  51% |    +2.968 $ por operación
+      esas mismas con A (apertura)   : R medio -0.04 ±0.01 | ganadoras  45% |    -1.665 $ por operación
+      las que NO se ejecutaron con A : R medio +0.37 ±0.02 | ganadoras  69% |   +14.751 $ por operación
+      R por señal (no ejecutadas = 0): +0.05  contra A: +0.08
+  B2 -1 ATR               : se ejecuta en  46% (3159) | R medio +0.07 ±0.02 | ganadoras  50% |    +2.882 $ por operación
+      esas mismas con A (apertura)   : R medio -0.15 ±0.01 | ganadoras  39% |    -6.073 $ por operación
+      las que NO se ejecutaron con A : R medio +0.28 ±0.01 | ganadoras  64% |   +11.207 $ por operación
+      R por señal (no ejecutadas = 0): +0.03  contra A: +0.08
+  B3 -3%                  : se ejecuta en  52% (3564) | R medio +0.08 ±0.02 | ganadoras  51% |    +3.321 $ por operación
+      esas mismas con A (apertura)   : R medio -0.10 ±0.01 | ganadoras  41% |    -3.968 $ por operación
+      las que NO se ejecutaron con A : R medio +0.28 ±0.01 | ganadoras  64% |   +11.051 $ por operación
+      R por señal (no ejecutadas = 0): +0.04  contra A: +0.08
+  B4 -5%                  : se ejecuta en  33% (2251) | R medio +0.10 ±0.02 | ganadoras  49% |    +4.047 $ por operación
+      esas mismas con A (apertura)   : R medio -0.19 ±0.02 | ganadoras  35% |    -7.496 $ por operación
+      las que NO se ejecutaron con A : R medio +0.21 ±0.01 | ganadoras  61% |    +8.467 $ por operación
+      R por señal (no ejecutadas = 0): +0.03  contra A: +0.08
+  B5 vuelve al techo roto : se ejecuta en  59% (4015) | R medio +0.08 ±0.01 | ganadoras  51% |    +3.012 $ por operación
+      esas mismas con A (apertura)   : R medio -0.06 ±0.01 | ganadoras  44% |    -2.455 $ por operación
+      las que NO se ejecutaron con A : R medio +0.28 ±0.01 | ganadoras  64% |   +11.301 $ por operación
+      R por señal (no ejecutadas = 0): +0.04  contra A: +0.08
+
+===== ¿RINDEN PEOR LAS SEÑALES MÁS ESTIRADAS? (compra en la apertura, tu estrategia con Strong) =====
+  Cierre sobre la media de 50 (%): cortes en 0.117 y 0.218
+      menor tercio :  675 ops | R medio +0.06 ±0.03 | ganadoras  52% |    +2.598 $ por operación
+      tercio medio :  674 ops | R medio +0.06 ±0.03 | ganadoras  52% |    +2.498 $ por operación
+      mayor tercio :  675 ops | R medio +0.15 ±0.03 | ganadoras  53% |    +6.004 $ por operación
+  Distancia al techo roto, en ATR: cortes en 0.853 y 1.547
+      menor tercio :  675 ops | R medio +0.08 ±0.03 | ganadoras  52% |    +3.395 $ por operación
+      tercio medio :  674 ops | R medio +0.08 ±0.03 | ganadoras  51% |    +3.282 $ por operación
+      mayor tercio :  675 ops | R medio +0.11 ±0.03 | ganadoras  55% |    +4.425 $ por operación
+  Gap de apertura vs cierre (%): cortes en -0.005 y 0.006
+      menor tercio :  675 ops | R medio +0.09 ±0.03 | ganadoras  51% |    +3.733 $ por operación
+      tercio medio :  674 ops | R medio +0.09 ±0.03 | ganadoras  54% |    +3.584 $ por operación
+      mayor tercio :  675 ops | R medio +0.09 ±0.03 | ganadoras  52% |    +3.786 $ por operación
+  Riesgo del stop (% del precio): cortes en 0.148 y 0.228
+      menor tercio :  675 ops | R medio +0.03 ±0.03 | ganadoras  51% |    +1.395 $ por operación
+      tercio medio :  674 ops | R medio +0.07 ±0.03 | ganadoras  52% |    +2.893 $ por operación
+      mayor tercio :  675 ops | R medio +0.17 ±0.03 | ganadoras  54% |    +6.813 $ por operación
+
+===== ESTABILIDAD POR PERÍODO (Strong + ATR>=2%) =====
+  2020-2022: 712 señales | A: R medio +0.06 ±0.03 | ganadoras  51% |    +2.297 $ por operación
+      B1 -0,5 ATR              se ejecuta  73% | R medio +0.10 ±0.04 | ganadoras  52% |    +3.949 $ por operación | R por señal +0.07
+      B3 -3%                   se ejecuta  59% | R medio +0.11 ±0.04 | ganadoras  54% |    +4.385 $ por operación | R por señal +0.06
+      B5 vuelve al techo roto  se ejecuta  47% | R medio +0.12 ±0.05 | ganadoras  55% |    +4.919 $ por operación | R por señal +0.06
+  2023-2026: 1312 señales | A: R medio +0.11 ±0.02 | ganadoras  53% |    +4.463 $ por operación
+      B1 -0,5 ATR              se ejecuta  71% | R medio +0.10 ±0.03 | ganadoras  52% |    +3.853 $ por operación | R por señal +0.07
+      B3 -3%                   se ejecuta  56% | R medio +0.10 ±0.03 | ganadoras  51% |    +4.139 $ por operación | R por señal +0.06
+      B5 vuelve al techo roto  se ejecuta  38% | R medio +0.11 ±0.04 | ganadoras  51% |    +4.465 $ por operación | R por señal +0.04
