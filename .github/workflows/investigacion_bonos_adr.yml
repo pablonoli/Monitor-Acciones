@@ -1,0 +1,29 @@
+name: Bonos - ADR y acciones
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/bonos_adr.py"
+      - ".github/workflows/investigacion_bonos_adr.yml"
+permissions:
+  contents: write
+concurrency:
+  group: datos
+  cancel-in-progress: false
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python scripts/bonos_adr.py
+      - name: Guardar
+        run: |
+          git config user.name "datos-bot"
+          git config user.email "datos-bot@users.noreply.github.com"
+          git add data/bonos data/investigacion_bonos_adr_fetch.txt
+          git commit -m "Bonos: ADR y acciones $(date -u +%F)" || echo "sin cambios"
+          git pull --rebase origin ${GITHUB_REF_NAME} || true
+          git push
