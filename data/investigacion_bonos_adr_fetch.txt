@@ -1,0 +1,28 @@
+OK arg_stocks: 96; ej=[{'symbol': 'A3', 'q_bid': 1680.0, 'px_bid': 2590.0, 'px_ask': 2600.0, 'q_ask': 4991.0, 'v': 22618.0, 'q_op': 24.0, 'c': 2600.0, 'pct_change': -1.14}]
+OK usa_adrs: 201; ej=[{'symbol': 'AEM', 'q_bid': 100.0, 'px_bid': 170.73, 'px_ask': 171.26, 'q_ask': 24.0, 'v': 570253.0, 'q_op': 219.0, 'c': 171.05, 'pct_change': 0.91}]
+OK arg_cedears: 1061; ej=[{'symbol': 'AAL', 'q_bid': 16.0, 'px_bid': 10790.0, 'px_ask': 10820.0, 'q_ask': 10005.0, 'v': 15055.0, 'q_op': 175.0, 'c': 10830.0, 'pct_change': -4.15}]
+OK usa_stocks: 3122; ej=[{'symbol': 'A', 'q_bid': 1.0, 'px_bid': 181.64, 'px_ask': 182.09, 'q_ask': 1.0, 'v': 220438.0, 'q_op': 110.0, 'c': 182.13, 'pct_change': 0.49}]
+OK mep: 369; ej=[{'ticker': 'AAL', 'bid': 1647.3282, 'ask': 1659.5092, 'close': 1648.4018, 'mark': 1653.4187, 'v_ars': 163045650.0, 'v_usd': 3514.95, 'q_ars': 175.0, 'q_usd': 31.0, 'ars_bid': 10790.0, 'ars_ask': 10820.0, 'usd_bid': 6.52, 'usd_ask': 6.55, 'panel': 'cedear'}]
+OK ccl: 241; ej=[{'ticker_usa': 'LOMA', 'ticker_ar': 'LOMA', 'CCL_bid': 1728.4824, 'CCL_ask': 1746.5753, 'CCL_close': 1736.4672, 'CCL_mark': 1737.4929, 'ars_volume': 227389212.5, 'volume_rank': 54.0, 'arg_panel': 'stock', 'usa_panel': 'adr'}]
+OK arg_options: 522; ej=[{'symbol': 'ALUC1000DI', 'q_bid': 8.0, 'px_bid': 1.0, 'px_ask': 2.99, 'q_ask': 173.0, 'v': 4.0, 'q_op': 1.0, 'c': 2.9, 'pct_change': -3.33}]
+hist GGAL: 6333
+hist YPF: {'Error': 'Nahh no tengo ese ticker loko'}
+hist PAMP: 4837
+hist BMA: 6265
+hist BBAR: 6330
+hist CEPU: 6169
+hist EDN: 4524
+hist LOMA: 1958
+hist SUPV: 2312
+hist TEO: {'Error': 'Nahh no tengo ese ticker loko'}
+hist TGS: {'Error': 'Nahh no tengo ese ticker loko'}
+hist CRESY: {'Error': 'Nahh no tengo ese ticker loko'}
+hist IRS: {'Error': 'Nahh no tengo ese ticker loko'}
+hist TXR: {'Error': 'Nahh no tengo ese ticker loko'}
+hist ALUA: 5875
+hist TECO2: 6331
+hist TGSU2: 6267
+hist YPFD: 6087
+hist BYMA: 2071
+hist CVH: 2003
+hist MELI: {'Error': 'Nahh no tengo ese ticker loko'}
