@@ -1973,7 +1973,7 @@ async function actualizarPrecios() {
     const r = await fetch(`https://api.github.com/repos/${REPO_M}/actions/workflows/tendencia.yml/dispatches`, { method: "POST", headers: { Authorization: "Bearer " + t, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" }, body: JSON.stringify({ ref: "main" }) });
     if (r.status !== 204) {
       if (r.status === 401) { try { localStorage.removeItem("gh_token"); } catch (_) {} actDecir("GitHub rechazó el token. Tocá de nuevo el botón y pegá uno nuevo."); }
-      else if (r.status === 403 || r.status === 404) actDecir("El token no tiene permiso Actions (lectura y escritura) sobre Monitor-Acciones. Agregáselo en GitHub y probá de nuevo.");
+      else if (r.status === 403 || r.status === 404) { quiereAct = true; $("miasTok").hidden = false; $("miasTokIn").focus(); actDecir("El token guardado no tiene permiso Actions (lectura y escritura) sobre Monitor-Acciones. Pegá abajo uno nuevo con ese permiso."); }
       else actDecir("GitHub no aceptó el pedido (error " + r.status + "). Probá de nuevo en un rato.");
       actEn = false; btn.disabled = false; return;
     }
