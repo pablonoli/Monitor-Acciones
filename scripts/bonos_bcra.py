@@ -9,7 +9,7 @@ def get(url):
         return json.loads(r.read().decode())
 
 try:
-    d = get("https://api.bcra.gob.ar/estadisticas/v3.0/monetarias?limit=1000")
+    d = get("https://api.bcra.gob.ar/estadisticas/v4.0/monetarias?limit=1000")
     res = d.get("results", [])
     json.dump(res, open(f"{OUT}/bcra_vars.json", "w"))
     log.append(f"variables: {len(res)}")
@@ -20,7 +20,7 @@ try:
     for v in sel[:25]:
         i = v["idVariable"]
         try:
-            s = get(f"https://api.bcra.gob.ar/estadisticas/v3.0/monetarias/{i}?desde=2021-01-01&hasta=2026-12-02&limit=3000")
+            s = get(f"https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/{i}?desde=2021-01-01&hasta=2026-12-02&limit=3000")
             rr = s.get("results", [])
             det = rr[0].get("detalle", rr) if rr and isinstance(rr[0], dict) and "detalle" in rr[0] else rr
             json.dump(det, open(f"{OUT}/bcra_{i}.json", "w"))
