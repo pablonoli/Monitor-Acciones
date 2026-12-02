@@ -1983,8 +1983,8 @@ async function actualizarPrecios() {
     await new Promise(ok => setTimeout(ok, 15000));
     const seg = Math.round((Date.now() - ini) / 1000), d = await leerAccFresco();
     if (d && d.gen && d.gen !== genAntes) { accDatos = d; pintarAcc(); actDecir("Listo ✓ Precios actualizados a las " + new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false }) + " h."); break; }
-    if (seg > 420) { actDecir("GitHub todavía no terminó. Mirá en Actions → «Tendencia acciones» o recargá la página en unos minutos."); break; }
-    actDecir(`Actualizando… ${seg} s (suele tardar 2 a 4 minutos)`);
+    if (seg > 960) { actDecir("GitHub todavía no terminó. Mirá en Actions → «Tendencia acciones» o recargá la página en unos minutos."); break; }
+    actDecir(`Actualizando… ${seg} s (suele tardar unos 10 minutos)`);
   }
   actEn = false; btn.disabled = false;
 }
