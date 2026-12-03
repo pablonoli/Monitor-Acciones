@@ -1,0 +1,37 @@
+RIESGO DEL STOP. 363 acciones con CEDEAR, 2033 señales Strong con ATR% >= 2% desde 2020-01-01. Compra en la apertura siguiente. Costo 0,15% por lado.
+Plan: stop en el mínimo de 20 ruedas, vende la mitad a +2R (stop a la entrada), cierra a las 20 ruedas.
+R = ganancia o pérdida medida en veces el riesgo (1R = lo que pierdo si salta el stop). Con el 1% de riesgo fijo, 1R = $40.000.
+Límites: solo acciones que hoy cotizan (sobreviven), sin dividendos, señales superpuestas de una misma acción cuentan por separado, precios en USD de la acción.
+
+===== POR GRUPOS DE DISTANCIA DEL STOP (% del precio de compra) =====
+  hasta 10%  :  196 ops | R medio +0.03 ±0.08 | ganadoras  49% | llegan a +2R   1% | cortan por stop  26% | R total    +5.3
+  10% a 15%  :  500 ops | R medio +0.03 ±0.03 | ganadoras  51% | llegan a +2R   0% | cortan por stop  13% | R total   +17.2
+  15% a 22%  :  606 ops | R medio +0.06 ±0.03 | ganadoras  51% | llegan a +2R   0% | cortan por stop  10% | R total   +34.6
+  22% a 30%  :  377 ops | R medio +0.17 ±0.04 | ganadoras  56% | llegan a +2R   0% | cortan por stop   6% | R total   +63.0
+  más de 30% :  354 ops | R medio +0.19 ±0.04 | ganadoras  52% | llegan a +2R   1% | cortan por stop   5% | R total   +65.5
+
+===== DESCARTANDO LAS SEÑALES CON STOP MÁS LEJOS QUE… (lo que te quedaría) =====
+  (R total = suma de R de todas las operaciones que quedan: es lo que importa si operás todas)
+  sin descartar: 2033 ops | R medio +0.09 ±0.02 | ganadoras  52% | llegan a +2R   0% | cortan por stop  10% | R total  +185.6
+  hasta 15%    :  696 ops | R medio +0.03 ±0.03 | ganadoras  51% | llegan a +2R   0% | cortan por stop  17% | R total   +22.5
+  hasta 20%    : 1168 ops | R medio +0.04 ±0.02 | ganadoras  51% | llegan a +2R   0% | cortan por stop  14% | R total   +48.0
+  hasta 25%    : 1466 ops | R medio +0.05 ±0.02 | ganadoras  52% | llegan a +2R   0% | cortan por stop  12% | R total   +80.3
+  hasta 30%    : 1679 ops | R medio +0.07 ±0.02 | ganadoras  52% | llegan a +2R   0% | cortan por stop  12% | R total  +120.0
+  hasta 40%    : 1869 ops | R medio +0.08 ±0.02 | ganadoras  52% | llegan a +2R   0% | cortan por stop  11% | R total  +146.5
+
+===== ESTABILIDAD POR PERÍODO =====
+  2020-2022:
+      hasta 15%  :  256 ops | R medio -0.05 ±0.05 | ganadoras  43% | llegan a +2R   0% | cortan por stop  22% | R total   -11.7
+      15% a 30%  :  336 ops | R medio +0.09 ±0.04 | ganadoras  57% | llegan a +2R   0% | cortan por stop   9% | R total   +30.1
+      más de 30% :  120 ops | R medio +0.19 ±0.08 | ganadoras  55% | llegan a +2R   1% | cortan por stop   6% | R total   +22.5
+  2023-2026:
+      hasta 15%  :  440 ops | R medio +0.08 ±0.04 | ganadoras  55% | llegan a +2R   0% | cortan por stop  13% | R total   +34.2
+      15% a 30%  :  647 ops | R medio +0.10 ±0.03 | ganadoras  51% | llegan a +2R   0% | cortan por stop   8% | R total   +67.5
+      más de 30% :  234 ops | R medio +0.18 ±0.05 | ganadoras  51% | llegan a +2R   1% | cortan por stop   4% | R total   +43.0
+
+===== RETORNO DE LA ACCIÓN (sin medir en R), por grupo: ¿suben más las de stop lejano? =====
+  hasta 10%  :  196 ops | retorno medio por operación  +0.4% | mediano  -0.1%
+  10% a 15%  :  500 ops | retorno medio por operación  +0.5% | mediano  +0.2%
+  15% a 22%  :  606 ops | retorno medio por operación  +1.0% | mediano  +0.3%
+  22% a 30%  :  377 ops | retorno medio por operación  +4.3% | mediano  +1.7%
+  más de 30% :  354 ops | retorno medio por operación  +7.8% | mediano  +1.2%
