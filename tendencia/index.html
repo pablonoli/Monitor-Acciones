@@ -1583,7 +1583,7 @@ function datosAcc(r) {
   if (r.sen) { const sal = salidaTiempo(r.sen); it.push(["Señal", `${r.sen[1] ? "Verde Strong" : "Verde"} del ${fCorta(r.sen[0])} · zona ${fmt(r.sen[4])}–${fmt(r.sen[5])}${sal ? ` · cerrar todo el ${fCorta(sal[0])} (quedan ${sal[1]} ruedas)` : ""}`]); }
   { const z = !r.sen && cercania(r);
     if (z) it.push(["Para dar compra", z.bajo ? `está ${(100 * -z.debajo).toLocaleString("es-AR", { maximumFractionDigits: 1 })}% debajo de su media 200 (${fmt(z.sma)}): no puede dar compra hasta superarla`
-      : `tiene que cerrar arriba de ${fmt(z.verde)} (+${(100 * z.falta).toLocaleString("es-AR", { maximumFractionDigits: 1 })}%) · Strong arriba de ${fmt(z.strong)} (+${(100 * z.faltaS).toLocaleString("es-AR", { maximumFractionDigits: 1 })}%) y con volumen 1,5 veces el promedio${r.atrp != null && r.atrp < 0.02 ? " · ATR bajo: aunque dé Strong, no entra en tu regla" : ""}`]); }
+      : `tiene que cerrar arriba de ${fmt(z.strong)} (+${(100 * z.faltaS).toLocaleString("es-AR", { maximumFractionDigits: 1 })}%) y con volumen 1,5 veces el promedio${r.atrp != null && r.atrp < 0.02 ? " · ATR bajo: aunque dé Strong, no entra en tu regla" : ""}`]); }
   if (r.atrp != null) it.push(["ATR %", `${(100 * r.atrp).toLocaleString("es-AR", { maximumFractionDigits: 1 })}% (volatilidad ${volNivel(r.atrp)[0].toLowerCase()})`]);
   if (r.techo) { const d = r.techo / r.precio - 1; it.push(["Techo 20 ruedas", `${fmt(r.techo)} · ${d < 0.0005 ? "en el cierre" : "a " + (100 * d).toLocaleString("es-AR", { maximumFractionDigits: 1 }) + "% sobre el cierre"}`]); }
   return `<div class="datos">${it.map(([a, b]) => `<span>${a}</span><span>${b}</span>`).join("")}</div>`;
