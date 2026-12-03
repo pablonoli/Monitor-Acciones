@@ -1,0 +1,34 @@
+name: Investigación riesgo del stop
+on:
+  workflow_dispatch:
+  push:
+    branches: [investigacion-riesgo]
+    paths:
+      - "scripts/investigacion_riesgo.py"
+      - "scripts/investigacion_retroceso.py"
+      - ".github/workflows/investigacion_riesgo.yml"
+permissions:
+  contents: write
+concurrency:
+  group: investigacion-riesgo
+  cancel-in-progress: false
+jobs:
+  investigar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install yfinance pandas numpy
+      - run: python scripts/investigacion_riesgo.py
+        env:
+          PYTHONPATH: scripts
+      - name: Guardar resultado solo en esta rama
+        run: |
+          git config user.name "datos-bot"
+          git config user.email "datos-bot@users.noreply.github.com"
+          git add data/investigacion_riesgo.txt
+          git commit -m "Investigación retroceso $(date -u +%F)" || echo "sin cambios"
+          git pull --rebase origin "${GITHUB_REF_NAME}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}"
