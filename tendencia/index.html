@@ -1303,7 +1303,7 @@ function eficiencia(bars) {
   return { ef: rec ? Math.abs(c[c.length - 1] - c[0]) / rec : 0, dir: Math.sign(c[c.length - 1] - c[0]) };
 }
 const ACC_FILTROS = [["todas", "Todas"], ["comprar", "Comprar hoy"], ["vender", "Vender hoy"], ["comprado", "Comprados"], ["por", "A punto de comprar"], ["fuerte", "Tendencia fuerte ▲"], ["rango", "En rango ↔"], ["mias", "Mis acciones"], ["senal", "Con señal verde"]];
-const ACC_TARJ = [["operar", "Operar (Strong, ATR 2% o más)", ""], ["cerca3", "Cerca de comprar (3% o menos)", ""], ["mias", "Mis acciones", ""]], ACC_OTROS = [["todas", "Todas"]];
+const ACC_TARJ = [["operar", "Operar (Strong, ATR 2% o más)", ""], ["cerca3", "Para seguir de cerca (3% o menos)", ""], ["mias", "Mis acciones", ""]], ACC_OTROS = [["todas", "Todas"]];
 let accDatos = null, accRes = [], accFiltro = guardado("acc_filtro", "todas"), accAbierta = null, accBusca = "";
 if (!["todas", "operar", "cerca3", "mias"].includes(accFiltro)) accFiltro = "todas";
 let accModo = ["o", "spy", "ninguno"].includes(guardado("acc_modo", "ninguno")) ? guardado("acc_modo", "ninguno") : "ninguno";
