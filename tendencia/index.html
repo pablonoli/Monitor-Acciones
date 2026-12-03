@@ -1482,7 +1482,7 @@ function pintarAcc() {
   const comprar = res.filter(r => r.comprarYa).map(r => r.s), vender = res.filter(r => r.venderYa).map(r => r.s), mitad = res.filter(r => r.parcialYa).map(r => r.s);
   const miasVender = res.filter(r => accMias[r.s] && (r.venderYa || r.parcialYa || !r.comprado)).map(r => r.s + (r.parcialYa ? " (½)" : ""));
   const ult = accDatos.ultimo ? accDatos.ultimo.split("-").reverse().join("/") : "";
-  $("accSub").textContent = `${n} acciones con datos al cierre del ${ult}. La señal se decide con ese cierre y se ejecuta en la apertura de la próxima rueda (las ruedas de EE.UU. cierran a las 17:00 hora argentina).`;
+  $("accSub").textContent = `${n} acciones con CEDEAR, con datos al cierre del ${ult}. La señal se decide con ese cierre y se ejecuta en la apertura de la próxima rueda (las ruedas de EE.UU. cierran a las 17:00 hora argentina).` + (accDatos.ocultas && accDatos.ocultas.length ? ` Ocultas por no tener CEDEAR: ${accDatos.ocultas.join(", ")}.` : "");
   const viejo = accDatos.ultimo && (Date.now() - Date.parse(accDatos.ultimo + "T21:00:00Z")) > 5 * 86400000;
   $("accAviso").hidden = !viejo; if (viejo) $("accAviso").textContent = `Los datos son viejos (último cierre ${ult}). Revisá que la actualización diaria de GitHub esté funcionando.`;
   if (mercado) {
@@ -1697,13 +1697,26 @@ function detalleAcc(r) {
 ["rankAnio", "rankTipo"].forEach(id => $(id).addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (!b) return; const k = { rankAnio: "anio", rankTipo: "tipo" }[id]; rank[k] = b.dataset.v; guardar("rank_" + k, rank[k]); pintarRanking(); }));
 $("rankCuerpo").addEventListener("click", e => { const f = e.target.closest("tr.rk"); if (!f) return; accFiltro = "todas"; accBusca = ""; $("accBusca").value = ""; accAbierta = f.dataset.s; pintarAcc(); const fila = document.querySelector(`#accTabla tr.fila[data-s="${f.dataset.s}"]`); if (fila) fila.scrollIntoView({ block: "center", behavior: "smooth" }); });
 $("capital").addEventListener("change", () => { if (accDatos) pintarRanking(); });
+// Solo acciones que se pueden comprar en BYMA: tienen CEDEAR (precio en pesos) o están en esta lista de excepciones
+// (Disney sí tiene CEDEAR pero con otro código, DISN; las otras son ADRs argentinos que se compran como ADR).
+const SIN_CEDEAR_OK = new Set(["DIS", "YPF", "PAM", "PSO", "AKO-B"]);
+function soloConCedear(d) {
+  if (!d || !d.cedear || !Object.keys(d.cedear).length) return d; // sin datos de CEDEARs no se filtra nada
+  const ok = s => s === d.filtro || !!d.cedear[s] || SIN_CEDEAR_OK.has(s);
+  d.ocultas = [];
+  for (const k of ["t", "tec", "sen", "hist", "atr"]) {
+    if (!d[k]) continue;
+    for (const s of Object.keys(d[k])) if (!ok(s)) { if (k === "t") d.ocultas.push(s); delete d[k][s]; }
+  }
+  return d;
+}
 async function cargarAcc() {
   const rutas = ["../data/tendencia_acciones.json", "data/tendencia_acciones.json"];
   for (const ruta of rutas) {
     try {
       const r = await fetch(ruta + "?v=" + Math.floor(Date.now() / 600000), { cache: "no-cache" });
       if (!r.ok) continue;
-      accDatos = await r.json(); pintarAcc(); return;
+      accDatos = soloConCedear(await r.json()); pintarAcc(); return;
     } catch (e) {}
   }
   $("accSub").textContent = "Todavía no hay datos de acciones. Se generan con la actualización diaria de GitHub (Actions → «Tendencia acciones» → Run workflow). Si abriste el archivo desde tu computadora, abrilo desde la página publicada.";
@@ -1982,7 +1995,7 @@ async function actualizarPrecios() {
   for (;;) {
     await new Promise(ok => setTimeout(ok, 15000));
     const seg = Math.round((Date.now() - ini) / 1000), d = await leerAccFresco();
-    if (d && d.gen && d.gen !== genAntes) { accDatos = d; pintarAcc(); actDecir("Listo ✓ Precios actualizados a las " + new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false }) + " h."); break; }
+    if (d && d.gen && d.gen !== genAntes) { accDatos = soloConCedear(d); pintarAcc(); actDecir("Listo ✓ Precios actualizados a las " + new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false }) + " h."); break; }
     if (seg > 960) { actDecir("GitHub todavía no terminó. Mirá en Actions → «Tendencia acciones» o recargá la página en unos minutos."); break; }
     actDecir(`Actualizando… ${seg} s (suele tardar unos 10 minutos)`);
   }
