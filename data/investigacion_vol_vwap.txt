@@ -1,0 +1,99 @@
+VOLUMEN Y VWAP COMO FILTRO. 363 acciones con CEDEAR, 2033 señales Strong con ATR% >= 2% desde 2020-01-01. Compra en la apertura siguiente. Costo 0,15% por lado.
+Plan: stop en el mínimo de 20 ruedas, vende la mitad a +2R (stop a la entrada), cierra a las 20 ruedas. R = ganancia medida en veces el riesgo.
+Cada filtro divide las señales en las que lo cumplen y las que no, y compara el R medio. z grande (más de 2,5 en valor absoluto) = diferencia que probablemente no es azar.
+Ojo: se prueban muchos filtros a la vez; por azar, alguno puede salir con z cerca de 2. Solo creer en lo que se repite en los dos períodos.
+Definiciones (con datos diarios, aproximadas al indicador): distribución = día de baja con volumen >= promedio de 50 ruedas y cierre en la mitad de abajo; acumulación = día de suba con volumen >= 1,25 veces el promedio y cierre en la mitad de arriba;
+U/D = volumen de días de suba / volumen de días de baja de 50 ruedas; pocket pivot 10 = día de suba con volumen mayor al de cualquier día de baja de las 10 ruedas previas; volumen seco = algún día de las 10 previas con volumen 45% o más bajo el promedio.
+Límites: solo acciones que hoy cotizan (sobreviven), sin dividendos, señales superpuestas de una misma acción cuentan por separado, precios en USD de la acción. Los AVWAP son aproximados (datos diarios, precio típico).
+
+===== TODAS LAS SEÑALES (tu estrategia actual) =====
+  2033 ops | R medio +0.09 ±0.02 | ganadoras  52% | R total  +185.8
+
+===== VOLUMEN =====
+  Distribución en las últimas 25 ruedas (0 a 1 = verde; 2 a 3; 4 a 5 = ámbar; 6 o más = rojo):
+      0 a 1   :  552 ops | R medio +0.17 ±0.03 | ganadoras  54% | R total   +91.5
+      2 a 3   :  793 ops | R medio +0.05 ±0.03 | ganadoras  51% | R total   +38.5
+      4 a 5   :  479 ops | R medio +0.08 ±0.04 | ganadoras  52% | R total   +38.8
+      6 o más :  209 ops | R medio +0.08 ±0.06 | ganadoras  52% | R total   +17.0
+
+  Distribución de 3 o menos en 25 ruedas (sin ámbar)
+      cumple    : 1345 ops | R medio +0.10 ±0.02 | ganadoras  52% | R total  +130.0
+      no cumple :  688 ops | R medio +0.08 ±0.03 | ganadoras  52% | R total   +55.8
+      diferencia de R medio: +0.02 (z = +0.4; con |z| menor que 2 no se distingue del azar)
+
+  U/D de 50 ruedas mayor que 1 (más volumen en suba que en baja)
+      cumple    : 1714 ops | R medio +0.10 ±0.02 | ganadoras  52% | R total  +173.6
+      no cumple :  319 ops | R medio +0.04 ±0.04 | ganadoras  52% | R total   +12.1
+      diferencia de R medio: +0.06 (z = +1.3; con |z| menor que 2 no se distingue del azar)
+
+  Acumulación de 3 o más en 25 ruedas
+      cumple    : 1061 ops | R medio +0.08 ±0.02 | ganadoras  51% | R total   +83.0
+      no cumple :  972 ops | R medio +0.11 ±0.02 | ganadoras  54% | R total  +102.7
+      diferencia de R medio: -0.03 (z = -0.8; con |z| menor que 2 no se distingue del azar)
+
+  Pocket pivot de 10 el día de la señal
+      cumple    : 1921 ops | R medio +0.09 ±0.02 | ganadoras  52% | R total  +168.4
+      no cumple :  112 ops | R medio +0.16 ±0.08 | ganadoras  54% | R total   +17.4
+      diferencia de R medio: -0.07 (z = -0.8; con |z| menor que 2 no se distingue del azar)
+
+  Volumen seco en alguna de las 10 ruedas previas
+      cumple    :  721 ops | R medio +0.13 ±0.03 | ganadoras  55% | R total   +96.1
+      no cumple : 1312 ops | R medio +0.07 ±0.02 | ganadoras  51% | R total   +89.6
+      diferencia de R medio: +0.07 (z = +1.7; con |z| menor que 2 no se distingue del azar)
+
+===== VWAP ANCLADO =====
+  Precio de cierre sobre el AVWAP mensual
+      cumple    : 2021 ops | R medio +0.09 ±0.02 | ganadoras  52% | R total  +185.0
+      no cumple :   12 ops | R medio +0.06 ±0.23 | ganadoras  50% | R total    +0.8
+      diferencia de R medio: +0.03 (z = +0.1; con |z| menor que 2 no se distingue del azar)
+
+  Precio de cierre sobre el AVWAP semanal
+      cumple    : 1962 ops | R medio +0.09 ±0.02 | ganadoras  52% | R total  +172.6
+      no cumple :   71 ops | R medio +0.19 ±0.10 | ganadoras  61% | R total   +13.1
+      diferencia de R medio: -0.10 (z = -0.9; con |z| menor que 2 no se distingue del azar)
+
+  Precio de cierre sobre el AVWAP anclado en el mínimo de 60 ruedas
+      cumple    : 2033 ops | R medio +0.09 ±0.02 | ganadoras  52% | R total  +185.8
+      no cumple : sin datos
+
+  Sobre los tres AVWAP a la vez
+      cumple    : 1956 ops | R medio +0.09 ±0.02 | ganadoras  52% | R total  +172.0
+      no cumple :   77 ops | R medio +0.18 ±0.10 | ganadoras  61% | R total   +13.7
+      diferencia de R medio: -0.09 (z = -0.9; con |z| menor que 2 no se distingue del azar)
+
+  Distancia del cierre al AVWAP mensual (%): cortes en 5.9% y 10.5%
+      menor tercio :  678 ops | R medio +0.02 ±0.03 | ganadoras  49% | R total   +15.0
+      tercio medio :  677 ops | R medio +0.10 ±0.03 | ganadoras  55% | R total   +65.6
+      mayor tercio :  678 ops | R medio +0.16 ±0.03 | ganadoras  53% | R total  +105.2
+
+  Distancia del cierre al AVWAP anclado en el mínimo de 60 ruedas (%): cortes en 11.5% y 19.9%
+      menor tercio :  678 ops | R medio +0.05 ±0.03 | ganadoras  51% | R total   +34.8
+      tercio medio :  677 ops | R medio +0.06 ±0.03 | ganadoras  51% | R total   +39.2
+      mayor tercio :  678 ops | R medio +0.16 ±0.03 | ganadoras  54% | R total  +111.8
+
+===== COMBINACIONES =====
+  Distribución <= 3 y U/D > 1
+      cumple    : 1160 ops | R medio +0.10 ±0.02 | ganadoras  52% | R total  +119.4
+      no cumple :  873 ops | R medio +0.08 ±0.03 | ganadoras  52% | R total   +66.4
+      diferencia de R medio: +0.03 (z = +0.8; con |z| menor que 2 no se distingue del azar)
+
+  Distribución <= 3 y sobre el AVWAP mensual
+      cumple    : 1337 ops | R medio +0.10 ±0.02 | ganadoras  52% | R total  +130.2
+      no cumple :  696 ops | R medio +0.08 ±0.03 | ganadoras  52% | R total   +55.5
+      diferencia de R medio: +0.02 (z = +0.5; con |z| menor que 2 no se distingue del azar)
+
+  Distribución <= 3, U/D > 1 y sobre los tres AVWAP
+      cumple    : 1124 ops | R medio +0.10 ±0.02 | ganadoras  52% | R total  +117.0
+      no cumple :  909 ops | R medio +0.08 ±0.03 | ganadoras  52% | R total   +68.7
+      diferencia de R medio: +0.03 (z = +0.8; con |z| menor que 2 no se distingue del azar)
+
+===== ESTABILIDAD POR PERÍODO (R medio de los que cumplen / los que no cumplen) =====
+  Distribución <= 3         : 2020-2022: +0.04 (442 ops) / +0.08 (270 ops) | 2023-2026: +0.12 (903 ops) / +0.08 (418 ops)
+  U/D > 1                   : 2020-2022: +0.07 (584 ops) / +0.00 (128 ops) | 2023-2026: +0.12 (1130 ops) / +0.06 (191 ops)
+  Pocket pivot 10           : 2020-2022: +0.05 (663 ops) / +0.15 (49 ops) | 2023-2026: +0.11 (1258 ops) / +0.16 (63 ops)
+  Volumen seco previo       : 2020-2022: +0.03 (265 ops) / +0.07 (447 ops) | 2023-2026: +0.19 (456 ops) / +0.07 (865 ops)
+  Sobre AVWAP mensual       : 2020-2022: +0.06 (704 ops) / +0.02 (8 ops) | 2023-2026: +0.11 (1317 ops) / +0.15 (4 ops)
+  Sobre AVWAP de 60 ruedas  : 2020-2022: +0.06 (712 ops) / sin datos | 2023-2026: +0.11 (1321 ops) / sin datos
+  Sobre los tres AVWAP      : 2020-2022: +0.05 (665 ops) / +0.19 (47 ops) | 2023-2026: +0.11 (1291 ops) / +0.16 (30 ops)
+
+Filtros comparados: 12. Con tantas pruebas, uno o dos con |z| cerca de 2 pueden ser casualidad. Los que importan: |z| mayor que 2,5 y mismo signo en los dos períodos.
